@@ -1,0 +1,123 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/vazirmatn/index.css';
+@import '@fontsource-variable/markazi-text/index.css';
+@import '@fontsource-variable/playpen-sans-arabic/index.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/*
+ * Tokens. A page of an exercise book: faint rules, a margin line, dark blue words. `pen` is what can be pressed or is
+ * chosen, `marker` the highlighter over what is happening now. Green = done, red = missed or late. Never decoration.
+ * `high`, `normal` and `low` are the priorities of a task, and nothing else.
+ */
+:root {
+  color-scheme: light;
+  --wall: #fcfdff;
+  --sheet: #ffffff;
+  --sunk: #f3f6fc;
+  --ink: #16203d;
+  --soft: #505a75;
+  --line: #d5ddeb;
+  --line-strong: #8490a9;
+  --green: #09703f;
+  --red: #b92c1a;
+  --high: #ad5200;
+  --normal: #2a63a0;
+  --low: #5d6c76;
+  --on-ink: #ffffff;
+  --pen: #1c4fc7;
+  --pen-fill: #1c4fc7;
+  --rule: #e6ecf7;
+  --margin: #efc3cf;
+  --marker: #fff5cc;
+  --area-blue: #2f74b5;
+  --area-violet: #7a5bb8;
+  --area-amber: #a8740c;
+  --area-pink: #b84a86;
+  --area-brown: #8a5a35;
+  --area-teal: #1c8783;
+  --area-slate: #667680;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --wall: #0f1524;
+  --sheet: #182036;
+  --sunk: #1f2943;
+  --ink: #e9eefa;
+  --soft: #a8b3cf;
+  --line: #2f3b5c;
+  --line-strong: #6a7aa5;
+  --green: #45c98b;
+  --red: #ff8371;
+  --high: #f5a84d;
+  --normal: #7bb3ea;
+  --low: #a5b4bd;
+  --on-ink: #0f1524;
+  --pen: #93b4ff;
+  --pen-fill: #2c5fd6;
+  --rule: #18213a;
+  --margin: #4d2b40;
+  --marker: #35311f;
+  --area-blue: #7bb3ea;
+  --area-violet: #b59df0;
+  --area-amber: #e0ad4a;
+  --area-pink: #ee8fc4;
+  --area-brown: #cf9d72;
+  --area-teal: #5fc7c2;
+  --area-slate: #a5b4bd;
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-wall: var(--wall);
+  --color-sheet: var(--sheet);
+  --color-sunk: var(--sunk);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-green: var(--green);
+  --color-red: var(--red);
+  --color-high: var(--high);
+  --color-normal: var(--normal);
+  --color-low: var(--low);
+  --color-on-ink: var(--on-ink);
+  --color-pen: var(--pen);
+  --color-pen-fill: var(--pen-fill);
+  --color-on-pen: #ffffff;
+  --color-margin: var(--margin);
+  --color-marker: var(--marker);
+  --color-shade-1: color-mix(in oklab, var(--green) 45%, var(--sheet));
+  --color-shade-2: color-mix(in oklab, var(--green) 62%, var(--sheet));
+  --color-shade-3: color-mix(in oklab, var(--green) 80%, var(--sheet));
+  --color-shade-4: var(--green);
+  --font-sans: 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-print: 'Markazi Text Variable', 'Vazirmatn Variable', serif;
+  --font-hand: 'Playpen Sans Arabic Variable', 'Vazirmatn Variable', cursive;
+  --radius-*: initial;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-cell: 4px;
+  --radius-full: 9999px;
+  --shadow-*: initial;
+  --shadow-menu: 0 8px 24px -8px rgb(10 18 45 / 0.25);
+  --ease-*: initial;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --default-transition-duration: 160ms;
+}
+
+@layer base {
+  html { background: var(--wall); color: var(--ink); font-family: var(--font-sans); -webkit-text-size-adjust: 100%; }
+  /* The rules of the page, which scroll with it. */
+  body { background: repeating-linear-gradient(transparent 0 35px, var(--rule) 35px 36px); min-height: 100dvh; line-height: 1.6; font-variant-numeric: lining-nums; }
+  :focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+  button, [role='button'], summary { cursor: pointer; }
+  /* An empty field starts from the page's side: dir="auto" alone puts it on the left, also in Arabic. */
+  [dir='auto']:placeholder-shown { direction: inherit; }
+  ::selection { background: color-mix(in oklab, var(--pen) 24%, var(--sheet)); }
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  }
+}
