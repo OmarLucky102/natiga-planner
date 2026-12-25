@@ -1,0 +1,22 @@
+{
+  "name": "@life/contract",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch --preserveWatchOutput",
+    "test": "vitest run",
+    "openapi": "npm run build && node scripts/openapi.mjs"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  }
+}
