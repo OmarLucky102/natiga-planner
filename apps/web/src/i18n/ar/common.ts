@@ -10,6 +10,7 @@ export default {
     year: 'السنة',
     projects: 'المشاريع',
     money: 'الفلوس',
+    search: 'البحث',
     settings: 'الإعدادات',
   },
 

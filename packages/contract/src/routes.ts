@@ -4,6 +4,7 @@ import { zDateParams, zDay, zToday, zWeek, zYear, zYearParams, zYearQuery } from
 import { zIdParams } from './common.js';
 import { zLabel, zSaveLabel } from './labels.js';
 import { zMoney, zMoneyEntry, zSaveMoneyCategory, zSaveMoneyEntry } from './money.js';
+import { zFound, zSearchQuery } from './search.js';
 import {
   zAddLessons, zArea, zCreateArea, zCreateEntry, zCreateProject, zCreateTask, zMoveTasks, zOrderTasks, zProject, zProjectQuery,
   zTask, zTaskDetail, zTaskQuery, zTimeEntry, zUpdateArea, zUpdateEntry, zUpdateProject, zUpdateTask,
@@ -70,6 +71,8 @@ export const routes = {
   createEntry: { method: 'POST', path: '/tasks/:id/entries', summary: 'Add a past session by hand', status: 201, params: zIdParams, body: zCreateEntry, response: zTimeEntry },
   updateEntry: { method: 'PATCH', path: '/entries/:id', summary: 'Correct a session', status: 200, params: zIdParams, body: zUpdateEntry, response: zTimeEntry },
   deleteEntry: { method: 'DELETE', path: '/entries/:id', summary: 'Delete a session', status: 204, params: zIdParams },
+
+  search: { method: 'GET', path: '/search', summary: 'Tasks, projects and courses that have all the words in their name or note', status: 200, query: zSearchQuery, response: zFound },
 
   today: { method: 'GET', path: '/today', summary: 'Everything the home screen shows', status: 200, response: zToday },
   day: { method: 'GET', path: '/days/:date', summary: 'What happened on one day, grouped by project', status: 200, params: zDateParams, response: zDay },

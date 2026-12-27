@@ -45,6 +45,13 @@ it('lists the projects after five years in under a second', async () => {
   expect(await fastest(load)).toBeLessThan(1000);
 });
 
+it('searches the tasks of five years in well under a second', async () => {
+  // Every title has a "t", so all of them are found and put in order.
+  const load = () => server.client.ok('search', { query: { q: 't' } });
+  expect(await load()).toMatchObject({ more: true, projects: [] });
+  expect(await fastest(load)).toBeLessThan(600);
+});
+
 /** In milliseconds, of 5 runs: the slower ones also measure what else this machine is doing. */
 async function fastest(work: () => Promise<unknown>): Promise<number> {
   const times: number[] = [];

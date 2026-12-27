@@ -10,6 +10,7 @@ export default {
     year: 'Year',
     projects: 'Projects',
     money: 'Money',
+    search: 'Search',
     settings: 'Settings',
   },
 

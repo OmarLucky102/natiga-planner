@@ -72,7 +72,7 @@ function Labelled({ label }: { label: Label }) {
         {open.error && <ErrorNote failure={open.error} onRetry={() => void open.refetch()} busy={open.isFetching} />}
         {!open.data && !open.error && <Placeholder />}
         {open.data?.length === 0 && <EmptyNote>{t('noOpenTasks')}</EmptyNote>}
-        {open.data && open.data.length > 0 && <InSteps tasks={open.data}>{(shown) => <TaskList tasks={shown} label={t('openTasks')} showDay />}</InSteps>}
+        {open.data && open.data.length > 0 && <InSteps items={open.data}>{(shown) => <TaskList tasks={shown} label={t('openTasks')} showDay />}</InSteps>}
       </SheetPart>
       <details onToggle={(event) => setDoneOpen(event.currentTarget.open)}>
         <summary className="flex min-h-12 items-center px-3 font-semibold -outline-offset-2 hover:bg-sunk sm:px-4"><FoldMark />{t('doneTasks')}</summary>
@@ -80,7 +80,7 @@ function Labelled({ label }: { label: Label }) {
           {done.error && <ErrorNote failure={done.error} onRetry={() => void done.refetch()} busy={done.isFetching} />}
           {!done.data && !done.error && <Placeholder />}
           {done.data?.length === 0 && <EmptyNote>{t('noDoneTasks')}</EmptyNote>}
-          {done.data && done.data.length > 0 && <InSteps tasks={done.data}>{(shown) => <TaskList tasks={shown} label={t('doneTasks')} />}</InSteps>}
+          {done.data && done.data.length > 0 && <InSteps items={done.data}>{(shown) => <TaskList tasks={shown} label={t('doneTasks')} />}</InSteps>}
         </div>
       </details>
     </>

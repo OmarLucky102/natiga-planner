@@ -50,6 +50,7 @@ Local database: a SQLite file. Hosted: Turso, by changing `DATABASE_URL`. Deploy
 
 19. **Money** is counted in months that run from `users.pay_day` (26 at first; the last day in shorter months) to the day before the next. Amounts are whole hundredths of a pound. An entry is salary, other income, an expense, a saving or an investment; only the last two can be below zero, for money taken back out. **Left** = everything that came in minus spent, saved and invested, over all time until the end of the month shown, so what remains is carried into the next month by itself. An expense can have a category, and a category a monthly limit, which only warns. Nothing summed is stored. Changing the payday regroups the past.
 20. **Labels** have a name, a color and an icon, and any number can be on a task, project or course. That something is a task, project or course is shown as a label too, but it is read from its kind and never stored. A repeating task passes its labels on. Deleting a label takes it off everything. There are three priorities and no more: anything else someone wants to mark is a label.
+21. **Search** looks in the titles and notes of tasks and in the names and notes of projects and courses, not in Money. Something is found when every word is somewhere in it, also as a part of a word and in any order. Ways of writing the same letter count as one, on both sides: أ إ آ ا, ى ئ ي, ؤ و, ة ه, Arabic and Western digits, A and a; vowel marks and the stretching line count as nothing (`search-text.ts`, once for the database and once for what is typed). Open tasks come before finished ones, found by title before found by note, then the newest. At most `MAX_FOUND_TASKS`, and the screen says when there are more. When the title does not have all the words, the part of the note that does is shown.
 
 ## API rules
 - Prefix `/api`. JSON only. Errors are always `zApiError`. Unknown ids and other users' ids are both `404 NOT_FOUND`.
@@ -86,6 +87,7 @@ Local database: a SQLite file. Hosted: Turso, by changing `DATABASE_URL`. Deploy
 | `/labels/:id` | Everything that has the label itself: projects and courses, open tasks, finished tasks folded. Pressing a label anywhere opens it |
 | `/tasks/:id` | One task |
 | `/money/:date?` | The money month that contains the day |
+| `/search` with `?q=` | Tasks, projects and courses by words in them. Opened with the magnifier beside Settings |
 | `/settings` | Name, language, time zone, first day of the week, time available in a day, password, areas, labels, sign out |
 
 - **Today**: the calendar leaf; what is running now with a live timer, Pause and Finish (the running task appears only here, not again in the list); one-line add; today's tasks; late tasks with "move all to today"; needs attention.

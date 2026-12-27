@@ -34,6 +34,7 @@ export const appRoutes: RouteObject[] = [
                   { path: 'tasks/:id', lazy: page(() => import('@/features/task/TaskPage')) },
                   { path: 'money/:date?', lazy: page(() => import('@/features/money/MoneyPage')) },
                   { path: 'labels/:id', lazy: page(() => import('@/features/labels/LabelPage')) },
+                  { path: 'search', lazy: page(() => import('@/features/search/SearchPage')) },
                   { path: 'settings', lazy: page(() => import('@/features/settings/SettingsPage')) },
                   { path: '*', Component: NotFoundPage },
                 ],
