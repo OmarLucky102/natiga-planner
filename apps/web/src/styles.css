@@ -89,6 +89,12 @@
   --color-on-pen: #ffffff;
   --color-margin: var(--margin);
   --color-marker: var(--marker);
+  /* A torn piece is real paper in both themes: cream, white where it was torn, written on with the same pen. */
+  --color-scrap: #fff6d8;
+  --color-scrap-edge: #ffffff;
+  --color-scrap-line: #dfe3ec;
+  --color-scrap-ink: #16203d;
+  --color-scrap-pen: #1f4fbf;
   --color-shade-1: color-mix(in oklab, var(--green) 45%, var(--sheet));
   --color-shade-2: color-mix(in oklab, var(--green) 62%, var(--sheet));
   --color-shade-3: color-mix(in oklab, var(--green) 80%, var(--sheet));

@@ -27,6 +27,7 @@ export function DetailsPart({ task }: { task: TaskDetail }) {
         <Name task={task} />
         <Project task={task} />
         <DayField task={task} />
+        <Time task={task} />
         <Estimate task={task} />
         <PriorityField task={task} />
         {task.status !== 'done' && task.project.kind !== 'course' && <RepeatField task={task} />}
@@ -116,6 +117,22 @@ function RepeatField({ task }: { task: TaskDetail }) {
       </Button>
       {asking && <RepeatDialog task={task} onClose={() => setAsking(false)} returnFocus={trigger} />}
     </div>
+  );
+}
+
+/** With a time, the task is an appointment. */
+function Time({ task }: { task: TaskDetail }) {
+  const { t } = useText('task');
+  const field = useSavedField({
+    task,
+    stored: task.plannedTime ?? '',
+    toChange: (time) => ({ plannedTime: time || null }),
+    wrong: t('wrong.time'),
+  });
+  return (
+    <Saved field={field} label={t('appointment')} hint={t('appointmentHint')}>
+      <Input {...typed(field)} type="time" />
+    </Saved>
   );
 }
 

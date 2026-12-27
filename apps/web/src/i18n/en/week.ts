@@ -1,6 +1,8 @@
 export default {
   range: '{{from}} to {{to}}',
   move: 'Move between weeks',
+  views: 'How to see the week',
+  view: { board: 'Plan', sheet: 'Paper' },
   previous: 'The week before',
   next: 'The week after',
   thisWeek: 'This week',

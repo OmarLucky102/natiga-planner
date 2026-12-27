@@ -29,7 +29,7 @@ describe('adding', () => {
     expect(task).toEqual({
       id: expect.any(String), title: 'Call the bank', url: null, hasNote: false,
       project: { id: expect.any(String), name: 'Miscellaneous', kind: 'project', isInbox: true, color: 'slate' },
-      plannedDate: null, plannedMinutes: null, position: 1, priority: 'normal', labels: [], repeat: null, status: 'todo', completedAt: null,
+      plannedDate: null, plannedTime: null, plannedMinutes: null, position: 1, priority: 'normal', labels: [], repeat: null, status: 'todo', completedAt: null,
       trackedSeconds: 0, runningSince: null, postponedCount: 0,
     });
   });

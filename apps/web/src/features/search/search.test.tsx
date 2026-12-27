@@ -84,7 +84,7 @@ it('can be tried again after a failure', async () => {
 
 it('starts again when the magnifier in the header is pressed', async () => {
   const today = {
-    date: '2027-01-05', running: null, tasks: [], overdue: [], attention: [],
+    date: '2027-01-05', running: null, tasks: [], overdue: [], attention: [], suggestions: [],
     summary: { date: '2027-01-05', state: 'open' as const, trackedSeconds: 0, doneCount: 0, plannedCount: 0 },
   };
   fakeApi({ today, search: nothing });

@@ -6,6 +6,9 @@ import { createMemoryRouter, type RouteObject, RouterProvider } from 'react-rout
 import { afterEach, beforeEach, expect, vi } from 'vitest';
 import { setLocale } from '@/i18n';
 import { ApiFailure } from '@/lib/api';
+import { forgetSounds, type SoundName } from '@/lib/sounds';
+import * as shapes from '@/lib/soundShapes';
+import type { Shape } from '@/lib/soundShapes';
 import { ToastProvider } from '@/ui/Toasts';
 import { appRoutes } from './routes';
 import { SessionContext } from './session';
@@ -26,6 +29,7 @@ afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
   localStorage.clear();
+  forgetSounds();
   expect(unanswered.splice(0), 'requests without an answer in fakeApi').toEqual([]);
 });
 
@@ -66,6 +70,30 @@ export function fakeApi(answers: Answers) {
   });
 
   return { answers: known, calls: (name: RouteName) => made.filter((call) => call.name === name) };
+}
+
+/** Gives the test an ear: the names of the sounds that were played, in order. Tell them apart by their length. */
+export function hear(): SoundName[] {
+  const heard: SoundName[] = [];
+  const rate = 8000;
+  const names = new Map(Object.entries(shapes).flatMap(([name, shape]) => (name === 'tickTimes' ? [] : [[(shape as Shape)(rate).length, name as SoundName]])));
+  class Ear {
+    state = 'running';
+    sampleRate = rate;
+    destination = {};
+    resume = () => Promise.resolve();
+    suspend = () => Promise.resolve();
+    createBuffer = (_channels: number, length: number) => ({ length, copyToChannel() {} });
+    createGain = () => ({ gain: {}, connect: (next: unknown) => next });
+    createBufferSource = () => ({
+      buffer: undefined as { length: number } | undefined,
+      playbackRate: {},
+      connect: (next: unknown) => next,
+      start() { heard.push(names.get(this.buffer?.length ?? 0) ?? ('unknown' as SoundName)); },
+    });
+  }
+  vi.stubGlobal('AudioContext', Ear);
+  return heard;
 }
 
 function recognize(url: URL, init: RequestInit): Call | undefined {
@@ -130,6 +158,7 @@ export const aTask = (parts: Partial<Task> = {}): Task => ({
   hasNote: false,
   project: { id: anId(900), name: 'متفرقات', kind: 'project', isInbox: true, color: 'slate' },
   plannedDate: null,
+  plannedTime: null,
   plannedMinutes: null,
   position: 1,
   priority: 'normal',

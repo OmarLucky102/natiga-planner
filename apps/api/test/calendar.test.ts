@@ -385,7 +385,7 @@ describe('today', () => {
     // Still 5 January in UTC.
     await itIsNow('2027-01-06 00:30');
     expect(await server.client.ok('today')).toEqual({
-      date: '2027-01-06', running: null, tasks: [], overdue: [], attention: [],
+      date: '2027-01-06', running: null, tasks: [], overdue: [], attention: [], suggestions: [],
       summary: { date: '2027-01-06', state: 'open', trackedSeconds: 0, doneCount: 0, plannedCount: 0 },
     });
   });
@@ -397,7 +397,8 @@ describe('attention', () => {
       if (item.type === 'weekBehind') return [item.type, item.weekStart, item.planned, item.done];
       if (item.type === 'due') return [item.type, item.project.name, item.dueDate, item.openTasks];
       if (item.type === 'idle') return [item.type, item.project.name, item.days];
-      return [item.type, item.task.title];
+      if (item.type === 'limit') return [item.type, item.name, item.spent, item.monthlyLimit];
+      return 'task' in item ? [item.type, item.task.title] : [item.type];
     });
   /** Moved from day to day this many times, ending off the calendar. */
   const postponedTimes = (times: number): [string, string | null][] =>

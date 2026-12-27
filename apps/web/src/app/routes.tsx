@@ -28,6 +28,7 @@ export const appRoutes: RouteObject[] = [
                 children: [
                   { index: true, lazy: page(() => import('@/features/today/TodayPage')) },
                   { path: 'week/:date?', lazy: page(() => import('@/features/week/WeekPage')) },
+                  { path: 'week/:date?/sheet', lazy: page(() => import('@/features/sheet/SheetPage')) },
                   { path: 'year/:year?', lazy: page(() => import('@/features/year/YearPage')) },
                   { path: 'projects', lazy: page(() => import('@/features/projects/ProjectsPage')) },
                   { path: 'projects/:id', lazy: page(() => import('@/features/projects/ProjectPage')) },

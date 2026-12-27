@@ -15,7 +15,7 @@ const aToday = (parts: Partial<Today> = {}): Today => ({
   running: null,
   tasks: [],
   overdue: [],
-  attention: [],
+  attention: [], suggestions: [],
   ...parts,
 });
 const course = { id: anId(901), name: 'كورس SQL', kind: 'course', isInbox: false, color: 'violet' } as const;
@@ -249,5 +249,58 @@ describe('the day', () => {
     server.answers.today = next;
     await press('جرّب تاني');
     expect(await screen.findByText('مهمة الأربع')).toBeInTheDocument();
+  });
+});
+
+describe('what Money says', () => {
+  it('asks for the salary and names the limit, each leading to Money', async () => {
+    fakeApi({
+      today: aToday({ tasks: [aTask()], attention: [{ type: 'salary' }, { type: 'limit', name: 'أكل', spent: 180_000, monthlyLimit: 200_000 }] }),
+    });
+    renderScreen(<TodayPage />);
+    const [salary, limit] = within(await screen.findByRole('list', { name: 'محتاجة منك نظرة' })).getAllByRole('listitem');
+    if (!salary || !limit) throw new Error('Two lines were expected');
+    expect(salary).toHaveTextContent('المرتب نزل؟ لسه ما سجّلتوش.');
+    expect(within(salary).getByRole('link', { name: 'سجّل المرتب' })).toHaveAttribute('href', '/money');
+    expect(limit).toHaveTextContent('قرّبت من حد «أكل»: صرفت 1,800 جنيه من 2,000 جنيه.');
+  });
+
+  it('says when a limit was passed', async () => {
+    fakeApi({ today: aToday({ tasks: [aTask()], attention: [{ type: 'limit', name: 'أكل', spent: 210_000, monthlyLimit: 200_000 }] }) });
+    renderScreen(<TodayPage />);
+    expect(await screen.findByText(/عدّيت حد/)).toBeInTheDocument();
+  });
+});
+
+describe('the suggestions', () => {
+  const lesson = aTask({ id: anId(5), title: 'الدرس 4', project: course, plannedMinutes: 45 });
+  const begun = aTask({ id: anId(6), title: 'المقدمة', status: 'started', trackedSeconds: 1200 });
+  const suggestions: Today['suggestions'] = [{ task: begun, reason: 'started' }, { task: lesson, reason: 'next' }];
+
+  it('say why, and plan the task for today with one press', async () => {
+    const server = fakeApi({
+      today: aToday({ tasks: [aTask()], suggestions }),
+      moveTasks: () => {
+        const moved = { ...lesson, plannedDate: TODAY };
+        server.answers.today = aToday({ tasks: [aTask(), moved], suggestions: suggestions.slice(0, 1) });
+        return [moved];
+      },
+    });
+    renderScreen(<TodayPage />);
+    const list = await screen.findByRole('list', { name: 'ممكن تعملها النهارده' });
+    const [first, second] = within(list).getAllByRole('listitem');
+    expect(first).toHaveTextContent('اشتغلت فيها 20 د ولسه ما خلصتش');
+    expect(second).toHaveTextContent('الدرس الجاي في الكورس');
+    await press('حط «الدرس 4» النهارده');
+    expect(server.calls('moveTasks').map(({ body }) => body)).toEqual([{ taskIds: [lesson.id], toDate: TODAY }]);
+    await waitFor(() => expect(within(screen.getByRole('list', { name: 'مهام النهارده' })).getByText('الدرس 4')).toBeInTheDocument());
+    expect(within(list).queryByText('الدرس 4')).not.toBeInTheDocument();
+  });
+
+  it('come back when the server refuses', async () => {
+    fakeApi({ today: aToday({ tasks: [aTask()], suggestions }), moveTasks: refuse('INTERNAL') });
+    renderScreen(<TodayPage />);
+    await press('حط «الدرس 4» النهارده');
+    expect(await screen.findByRole('button', { name: 'حط «الدرس 4» النهارده' })).toBeInTheDocument();
   });
 });

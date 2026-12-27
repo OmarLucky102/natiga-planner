@@ -5,8 +5,9 @@ import { zIdParams } from './common.js';
 import { zLabel, zSaveLabel } from './labels.js';
 import { zMoney, zMoneyEntry, zSaveMoneyCategory, zSaveMoneyEntry } from './money.js';
 import { zFound, zSearchQuery } from './search.js';
+import { zCreateGoal, zSaveDayPage, zSaveSheet, zUpdateGoal, zWeekGoal, zWeekSheet } from './sheet.js';
 import {
-  zAddLessons, zArea, zCreateArea, zCreateEntry, zCreateProject, zCreateTask, zMoveTasks, zOrderTasks, zProject, zProjectQuery,
+  zAddLessons, zArea, zCopyTask, zCreateArea, zCreateEntry, zCreateProject, zCreateTask, zMoveTasks, zOrderTasks, zProject, zProjectQuery,
   zTask, zTaskDetail, zTaskQuery, zTimeEntry, zUpdateArea, zUpdateEntry, zUpdateProject, zUpdateTask,
 } from './work.js';
 
@@ -66,6 +67,7 @@ export const routes = {
   completeTask: { method: 'POST', path: '/tasks/:id/complete', summary: 'Finish the task and stop its timer', status: 200, params: zIdParams, response: zTask },
   reopenTask: { method: 'POST', path: '/tasks/:id/reopen', summary: 'Mark a finished task as not finished', status: 200, params: zIdParams, response: zTask },
 
+  copyTask: { method: 'POST', path: '/tasks/:id/copy', summary: 'Put a copy of a task on a day; the task itself stays as it is', status: 201, params: zIdParams, body: zCopyTask, response: zTask },
   skipTask: { method: 'POST', path: '/tasks/:id/skip', summary: 'Move a repeating task to its next day', status: 200, params: zIdParams, response: zTask },
 
   createEntry: { method: 'POST', path: '/tasks/:id/entries', summary: 'Add a past session by hand', status: 201, params: zIdParams, body: zCreateEntry, response: zTimeEntry },
@@ -78,6 +80,14 @@ export const routes = {
   day: { method: 'GET', path: '/days/:date', summary: 'What happened on one day, grouped by project', status: 200, params: zDateParams, response: zDay },
   week: { method: 'GET', path: '/weeks/:date', summary: 'The week that contains a date', status: 200, params: zDateParams, response: zWeek },
   year: { method: 'GET', path: '/years/:year', summary: 'Every day of a year for the dot grid', status: 200, params: zYearParams, query: zYearQuery, response: zYear },
+
+  weekSheet: { method: 'GET', path: '/weeks/:date/sheet', summary: 'What is written on the paper of a week: goals, water, notes, scores and the review', status: 200, params: zDateParams, response: zWeekSheet },
+  saveWeekSheet: { method: 'PATCH', path: '/weeks/:date/sheet', summary: 'Write the review of a week', status: 204, params: zDateParams, body: zSaveSheet },
+  saveDayPage: { method: 'PATCH', path: '/days/:date/page', summary: 'Write the water and the note of a day', status: 204, params: zDateParams, body: zSaveDayPage },
+  createWeekGoal: { method: 'POST', path: '/weeks/:date/goals', summary: 'Add a goal to a week', status: 201, params: zDateParams, body: zCreateGoal, response: zWeekGoal },
+  repeatWeekGoals: { method: 'POST', path: '/weeks/:date/goals/repeat', summary: 'Take over the goals of the week before', status: 204, params: zDateParams },
+  updateWeekGoal: { method: 'PATCH', path: '/goals/:id', summary: 'Mark steps of a goal, or change it', status: 200, params: zIdParams, body: zUpdateGoal, response: zWeekGoal },
+  deleteWeekGoal: { method: 'DELETE', path: '/goals/:id', summary: 'Delete a goal', status: 204, params: zIdParams },
 
   money: { method: 'GET', path: '/money/months/:date', summary: 'The money month, from payday to payday, that contains a date', status: 200, params: zDateParams, response: zMoney },
   createMoneyEntry: { method: 'POST', path: '/money/entries', summary: 'Write down salary, income, spending, saving or investing', status: 201, body: zSaveMoneyEntry, response: zMoneyEntry },

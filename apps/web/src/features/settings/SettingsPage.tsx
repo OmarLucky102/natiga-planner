@@ -1,6 +1,7 @@
 import { useMe, useSignOut } from '@/app/session';
 import { type ThemeChoice, useTheme } from '@/app/theme';
 import { useText } from '@/i18n';
+import { useSounds } from '@/lib/sounds';
 import { Button } from '@/ui/Button';
 import { ErrorNote } from '@/ui/ErrorNote';
 import { Field, Select } from '@/ui/Field';
@@ -18,7 +19,7 @@ export default function SettingsPage() {
       <PageTitle title={t('settings.title')} />
       <Sheet>
         <SheetPart title={t('settings.you')}><DetailsForm /></SheetPart>
-        <SheetPart title={t('settings.look')}><Theme /></SheetPart>
+        <SheetPart title={t('settings.look')}><Theme /><Sounds /></SheetPart>
         <Areas />
         <Labels />
         <SheetPart title={t('settings.passwordTitle')}><PasswordForm /></SheetPart>
@@ -38,6 +39,21 @@ function Theme() {
         {(['system', 'light', 'dark'] as const).map((choice) => <option key={choice} value={choice}>{t(`settings.${choice}`)}</option>)}
       </Select>
     </Field>
+  );
+}
+
+/** Also only for this device. */
+function Sounds() {
+  const { t } = useText('account');
+  const [on, setOn] = useSounds();
+  return (
+    <div className="px-3 pb-4 sm:px-4">
+      <label className="flex min-h-11 items-center gap-3 font-medium">
+        <input type="checkbox" checked={on} onChange={({ target }) => setOn(target.checked)} aria-describedby="sounds-hint" className="size-5 accent-pen-fill" />
+        {t('common:sounds')}
+      </label>
+      <p id="sounds-hint" className="text-sm text-soft">{t('settings.soundsHint')}</p>
+    </div>
   );
 }
 

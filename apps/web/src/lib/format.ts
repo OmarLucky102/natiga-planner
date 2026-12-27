@@ -24,6 +24,9 @@ export const formatDayLong = (date: LocalDate, locale: Locale) =>
 export const formatClock = (instant: string | number, locale: Locale, timeZone: string) =>
   formatter(locale, { hour: 'numeric', minute: '2-digit', hour12: true, timeZone }).format(new Date(instant));
 
+/** The clock time of a plan, `15:30`: «3:30 م». */
+export const formatTime = (time: string, locale: Locale) => formatClock(`2000-01-01T${time}:00Z`, locale, 'UTC');
+
 /** «1 س 20 د», "1h 20m". Under a minute reads as «أقل من دقيقة» through the caller's empty check. */
 export function formatDuration(seconds: number, locale: Locale): string {
   const minutes = Math.floor(seconds / 60);

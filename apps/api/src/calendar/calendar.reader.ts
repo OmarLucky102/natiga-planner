@@ -1,6 +1,6 @@
 import type { LocalDate, Task } from '@life/contract';
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, between, count, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, max, or, type SQL, sql } from 'drizzle-orm';
+import { and, asc, between, count, eq, exists, gt, gte, inArray, isNotNull, isNull, lt, lte, max, notInArray, or, type SQL, sql } from 'drizzle-orm';
 import { Database } from '../core/database.js';
 import { notFound } from '../core/errors.js';
 import type { InputOf } from '../core/http.js';
@@ -142,6 +142,37 @@ export class CalendarReader {
       .groupBy(taskPostponements.taskId)
       .having(gte(count(), STUCK_AFTER_POSTPONEMENTS));
     return readTasks(db, userId, and(isNull(tasks.completedAt), eq(projects.status, 'active'), inArray(tasks.id, stuck)));
+  }
+
+  /**
+   * Open tasks without a day, of active projects that have begun, that are worth one: worked on already, of high
+   * priority, or the first one of a project in `moving` that has no open task with a day.
+   */
+  waiting(userId: string, today: LocalDate, moving: string[], except: string[]): Promise<Task[]> {
+    const { db } = this.database;
+    const open = db
+      .select({
+        id: tasks.id,
+        place: sql<number>`row_number() over (partition by ${tasks.projectId} order by ${tasks.position}, ${tasks.id})`.as('place'),
+        planned: sql<number>`count(${tasks.plannedDate}) over (partition by ${tasks.projectId})`.as('planned'),
+      })
+      .from(tasks)
+      .where(and(eq(tasks.userId, userId), isNull(tasks.completedAt), inArray(tasks.projectId, moving)))
+      .as('open');
+    const nextOnes = db.select({ id: open.id }).from(open).where(and(eq(open.place, 1), eq(open.planned, 0)));
+    const workedOn = db.select({ id: timeEntries.taskId }).from(timeEntries).where(and(eq(timeEntries.userId, userId), eq(timeEntries.taskId, tasks.id)));
+    return readTasks(
+      db,
+      userId,
+      and(
+        isNull(tasks.completedAt),
+        isNull(tasks.plannedDate),
+        eq(projects.status, 'active'),
+        or(isNull(projects.startDate), lte(projects.startDate, today)),
+        notInArray(tasks.id, except),
+        or(eq(tasks.priority, 'high'), exists(workedOn), inArray(tasks.id, nextOnes)),
+      ),
+    );
   }
 
   /** Open tasks of active projects that repeat and have a day, with the day of the rule that each stands for. */

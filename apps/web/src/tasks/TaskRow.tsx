@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useToday } from '@/app/session';
 import { useText } from '@/i18n';
+import { formatTime } from '@/lib/format';
 import { KindChip, kindOf, LabelLink } from '@/labels/LabelChip';
 import { LabelMenu } from '@/labels/LabelMenu';
 import { Button } from '@/ui/Button';
@@ -95,7 +96,7 @@ interface DetailsProps {
 }
 
 function Details({ task, showProject, showDay, onPriority, onLabels }: DetailsProps) {
-  const { t } = useText();
+  const { t, locale } = useText();
   const today = useToday();
   const dayName = useDayName();
   const repeatText = useRepeatText();
@@ -108,6 +109,7 @@ function Details({ task, showProject, showDay, onPriority, onLabels }: DetailsPr
       {showProject && <KindChip kind={kindOf(task.project)} />}
       {showProject && <ProjectMark project={task.project} className="relative" />}
       {task.labels.map((label) => <LabelLink key={label.id} label={label} />)}
+      {task.plannedTime && <span className={open ? 'font-semibold text-ink' : undefined}>{t('at', { time: formatTime(task.plannedTime, locale) })}</span>}
       <Time task={task} />
       {late && <span className="text-red">{t('lateSince', { day: dayName(task.plannedDate ?? today) })}</span>}
       {showDay && open && !late && <span>{task.plannedDate ? dayName(task.plannedDate) : t('noDay')}</span>}

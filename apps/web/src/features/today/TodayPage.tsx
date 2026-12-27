@@ -14,6 +14,7 @@ import { LateTasks } from './LateTasks';
 import { Leaf } from './Leaf';
 import { OrderedTasks } from './OrderedTasks';
 import { RunningPanel } from './RunningPanel';
+import { Suggestions } from './Suggestions';
 import { useFocusOnTask } from './useFocusOnTask';
 import { useTurningDay } from './useTurningDay';
 
@@ -84,6 +85,7 @@ function Lists({ today, shown, running }: { today: Today; shown: Task[]; running
       {tasks.length === 0 && !running && <EmptyDay />}
       {late.length > 0 && <LateTasks tasks={late} />}
       {today.attention.length > 0 && <Attention items={today.attention} />}
+      {today.suggestions.length > 0 && <Suggestions items={today.suggestions} />}
     </>
   );
 }

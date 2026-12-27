@@ -150,7 +150,7 @@ function Totals({ week: { totals }, over }: { week: Week; over: boolean }) {
 }
 
 /** On a phone the days are under each other, and the passed ones would push today off the screen. */
-function useTodayInView(start: LocalDate, board: React.RefObject<HTMLElement | null>, loaded: boolean) {
+export function useTodayInView(start: LocalDate, board: React.RefObject<HTMLElement | null>, loaded: boolean) {
   const today = useToday();
   useEffect(() => {
     // Already scrolled means the person came back to where they were.

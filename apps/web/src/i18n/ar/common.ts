@@ -33,6 +33,7 @@ export default {
   today: 'النهارده',
   tomorrow: 'بكرة',
   yesterday: 'امبارح',
+  at: 'الساعة {{time}}',
   noDay: 'من غير يوم',
   pickDay: 'اختار يوم',
   day: 'اليوم',
@@ -44,6 +45,8 @@ export default {
   finishTask: 'خلصت «{{title}}»',
   taskMenu: 'خيارات «{{title}}»',
   runningNow: 'شغّالة دلوقتي',
+  hourPassed: 'بقالك ساعة شغّال على «\u2068{{title}}\u2069» من غير وقفة.',
+  sounds: 'أصوات البرنامج',
 
   underMinute: 'أقل من دقيقة',
   tracked: 'اشتغلت {{time}}',

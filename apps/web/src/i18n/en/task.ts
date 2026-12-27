@@ -14,6 +14,8 @@ export default {
 
   details: 'Details',
   name: 'Task name',
+  appointment: 'Appointment at',
+  appointmentHint: 'Leave it empty if it has no set time.',
   estimate: 'Estimate in minutes',
   estimateHint: 'Leave it empty if you do not know.',
   estimateIs: 'That is {{time}}.',

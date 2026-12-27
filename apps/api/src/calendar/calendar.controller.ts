@@ -32,7 +32,7 @@ export class CalendarController {
 }
 
 /** The years the year grid has. The date helpers fail near the years 0 and 9999. */
-function checkYear(date: LocalDate): void {
+export function checkYear(date: LocalDate): void {
   if (zYearParams.safeParse({ year: date.slice(0, 4) }).success) return;
   throw new ApiException('VALIDATION', 'Some values are not valid', { date: 'The year must be from 2000 to 2100' });
 }

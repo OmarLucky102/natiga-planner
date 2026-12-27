@@ -1,13 +1,13 @@
 import { randomUUID } from 'node:crypto';
-import type { RouteName } from '@life/contract';
+import { type RouteName, todayIn } from '@life/contract';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, expect, it } from 'vitest';
 import { createAccount } from '../src/auth/new-account.js';
-import { areas, labels, moneyCategories, moneyEntries, projectLabels, projects, taskLabels, taskPostponements, tasks, timeEntries } from '../src/db/schema.js';
+import { areas, dayPages, labels, moneyCategories, moneyEntries, projectLabels, projects, taskLabels, taskPostponements, tasks, timeEntries, weekGoals, weekSheets } from '../src/db/schema.js';
 import { startSignedIn, type TestServer } from './harness.js';
 
 let server: TestServer;
-let theirs: { userId: string; area: string; project: string; task: string; entry: string; label: string; category: string; money: string };
+let theirs: { userId: string; area: string; project: string; task: string; entry: string; label: string; category: string; money: string; goal: string };
 
 /** A second account next to the signed-in one, with a course, a planned task, a running timer, a label and some spending. */
 beforeEach(async () => {
@@ -29,12 +29,17 @@ beforeEach(async () => {
     await tx.insert(projectLabels).values({ userId, projectId: project, labelId: label });
     await tx.insert(moneyCategories).values({ id: category, userId, name: 'Secret category', sortOrder: 0, ...stamps });
     await tx.insert(moneyEntries).values({ id: money, userId, kind: 'expense', amount: 100, date: '2027-01-06', categoryId: category, ...stamps });
-    return { userId, area: area.id, project, task, entry, label, category, money };
+    const goal = randomUUID();
+    const weekStart = '2027-01-02';
+    await tx.insert(weekGoals).values({ id: goal, userId, weekStart, kind: 'challenge', title: 'Secret goal', target: 3, position: 1, ...stamps });
+    await tx.insert(weekSheets).values({ userId, weekStart, good: 'Secret', lessons: 'Secret', updatedAt: now });
+    await tx.insert(dayPages).values({ userId, date: '2027-01-06', water: 5, note: 'Secret', updatedAt: now });
+    return { userId, area: area.id, project, task, entry, label, category, money, goal };
   });
 });
 afterEach(() => server.close());
 
-const TABLES = [areas, projects, tasks, timeEntries, taskPostponements, labels, taskLabels, projectLabels, moneyCategories, moneyEntries];
+const TABLES = [areas, projects, tasks, timeEntries, taskPostponements, labels, taskLabels, projectLabels, moneyCategories, moneyEntries, weekGoals, weekSheets, dayPages];
 
 async function everythingOfTheirs() {
   const { db } = server.database;
@@ -54,6 +59,8 @@ it('answers 404 for every id of another account, and changes nothing there', asy
   const session = { startedAt: '2026-01-01T10:00:00Z', endedAt: '2026-01-01T11:00:00Z' };
 
   const attempts: [RouteName, { params?: object; query?: object; body?: object }][] = [
+    ['updateWeekGoal', { params: { id: theirs.goal }, body: { done: 1 } }],
+    ['deleteWeekGoal', { params: { id: theirs.goal } }],
     ['updateArea', { params: area, body: { name: 'Taken' } }],
     ['deleteArea', { params: area }],
     ['getProject', { params: project }],
@@ -62,6 +69,7 @@ it('answers 404 for every id of another account, and changes nothing there', asy
     ['addLessons', { params: project, body: { count: 1 } }],
     ['getTask', { params: task }],
     ['updateTask', { params: task, body: { title: 'Taken' } }],
+    ['copyTask', { params: task, body: { toDate: '2028-01-01' } }],
     ['deleteTask', { params: task }],
     ['skipTask', { params: task }],
     ['startTask', { params: task }],
@@ -121,4 +129,33 @@ it('keeps the two accounts apart in lists, counts and timers', async () => {
   expect((await client.ok('startTask', { params: { id: task.id } })).status).toBe('running');
   expect(await everythingOfTheirs()).toEqual(before);
   expect((await client.ok('createTask', { body: { title: 'Second' } })).position).toBe(2);
+});
+
+it('proposes and warns about nothing of theirs on Today', async () => {
+  const { client, database } = server;
+  const date = todayIn('Africa/Cairo');
+  const [now, ownTask] = [new Date(), eq(tasks.id, theirs.task)];
+  await database.write(async (tx) => {
+    await tx.update(tasks).set({ priority: 'high', plannedDate: null }).where(ownTask);
+    await tx.update(moneyCategories).set({ monthlyLimit: 1 }).where(eq(moneyCategories.id, theirs.category));
+    const entry = { userId: theirs.userId, amount: 100, createdAt: now, updatedAt: now };
+    await tx.insert(moneyEntries).values([
+      { ...entry, id: randomUUID(), kind: 'expense', date, categoryId: theirs.category },
+      { ...entry, id: randomUUID(), kind: 'salary', date: '2020-01-01' },
+    ]);
+  });
+  expect(await client.ok('today')).toMatchObject({ tasks: [], attention: [], suggestions: [] });
+});
+
+it('keeps the paper of a week apart, also for the same days', async () => {
+  const { client } = server;
+  const date = { date: '2027-01-06' };
+  const before = await everythingOfTheirs();
+  expect(JSON.stringify(await client.ok('weekSheet', { params: date }))).not.toContain('Secret');
+  expect((await client.ok('weekSheet', { params: { date: '2027-01-13' } })).before).toEqual({ lessons: null, goals: 0 });
+  await client.ok('repeatWeekGoals', { params: { date: '2027-01-13' } });
+  expect((await client.ok('weekSheet', { params: { date: '2027-01-13' } })).goals).toEqual([]);
+  await client.ok('saveWeekSheet', { params: date, body: { good: 'Mine' } });
+  await client.ok('saveDayPage', { params: date, body: { water: 2 } });
+  expect(await everythingOfTheirs()).toEqual(before);
 });

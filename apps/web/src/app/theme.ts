@@ -17,6 +17,8 @@ function savedTheme(): ThemeChoice {
 function paint(choice: ThemeChoice): void {
   const dark = choice === 'dark' || (choice === 'system' && systemDark().matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  // The phone's own bar above the installed app: `--wall` in styles.css.
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0f1524' : '#fcfdff');
 }
 
 /** Keeps up when the device itself turns dark or light while the app is open. Returns how to stop. */
