@@ -1,4 +1,4 @@
-import type { AttentionItem, ProjectRef, Task } from '@life/contract';
+import { type AttentionItem, daysBetween, type LocalDate, type ProjectRef, type Task } from '@life/contract';
 import { useQueryClient } from '@tanstack/react-query';
 import { Play } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
@@ -33,12 +33,13 @@ export function Attention({ items }: { items: AttentionItem[] }) {
 
 function keyOf(item: AttentionItem): string {
   if (item.type === 'weekBehind') return item.type;
-  return `${item.type} ${item.type === 'idle' ? item.project.id : item.task.id}`;
+  return `${item.type} ${'project' in item ? item.project.id : item.task.id}`;
 }
 
 function Item({ item }: { item: AttentionItem }) {
   switch (item.type) {
     case 'longRunning': return <LongRunning task={item.task} />;
+    case 'due': return <Due project={item.project} dueDate={item.dueDate} openTasks={item.openTasks} />;
     case 'postponed': return <Postponed task={item.task} count={item.count} />;
     case 'idle': return <Idle project={item.project} days={item.days} />;
     case 'weekBehind': return <WeekBehind weekStart={item.weekStart} planned={item.planned} done={item.done} />;
@@ -48,9 +49,15 @@ function Item({ item }: { item: AttentionItem }) {
 /** Stands in a translated sentence where its link goes, so that each language puts it in its own place. */
 const GAP = '\uFFFC';
 
-function Sentence({ text, link }: { text: string; link: ReactNode }) {
+/** `late` puts what is said about the link in red. */
+function Sentence({ text, link, late = false }: { text: string; link: ReactNode; late?: boolean }) {
   const [before, after] = text.split(GAP);
-  return <p className="min-w-0 flex-1 basis-56 [overflow-wrap:anywhere]">{before}{link}{after}</p>;
+  const words = late ? 'text-red' : undefined;
+  return (
+    <p className="min-w-0 flex-1 basis-56 [overflow-wrap:anywhere]">
+      {before && <span className={words}>{before}</span>}{link}{after && <span className={words}>{after}</span>}
+    </p>
+  );
 }
 
 const NameLink = ({ to, children }: { to: string; children: string }) => (
@@ -90,8 +97,38 @@ function Postponed({ task, count }: { task: Task; count: number }) {
   );
 }
 
-/** Its next open task can be planned from here, which for a course is the next lesson. */
+function Due({ project, dueDate, openTasks }: { project: ProjectRef; dueDate: LocalDate; openTasks: number }) {
+  const { t } = useText('today');
+  const days = daysBetween(useToday(), dueDate);
+  const text = days === 0
+    ? t('attention.dueToday', { name: GAP })
+    : t(days > 0 ? 'attention.dueIn' : 'attention.overdue', { name: GAP, count: Math.abs(days) });
+  return (
+    <>
+      <Sentence text={text} late={days < 0} link={<NameLink to={`/projects/${project.id}`}>{project.name}</NameLink>} />
+      {/* Without open tasks it is there that it can be finished, or that its tasks can be written down. */}
+      {openTasks > 0
+        ? <PlanNext project={project} />
+        : <Link to={`/projects/${project.id}`} className={buttonStyle('quiet', 'sm')}>{t(project.kind === 'course' ? 'attention.openCourse' : 'attention.openProject')}</Link>}
+    </>
+  );
+}
+
 function Idle({ project, days }: { project: ProjectRef; days: number }) {
+  const { t } = useText('today');
+  return (
+    <>
+      <Sentence
+        text={t('attention.idle', { name: GAP, count: days })}
+        link={<NameLink to={`/projects/${project.id}`}>{project.name}</NameLink>}
+      />
+      <PlanNext project={project} />
+    </>
+  );
+}
+
+/** Plans the next open task of a project for today, which for a course is the next lesson. */
+function PlanNext({ project }: { project: ProjectRef }) {
   const { t } = useText('today');
   const client = useQueryClient();
   const toast = useToast();
@@ -114,15 +151,9 @@ function Idle({ project, days }: { project: ProjectRef; days: number }) {
   }
 
   return (
-    <>
-      <Sentence
-        text={t('attention.idle', { name: GAP, count: days })}
-        link={<NameLink to={`/projects/${project.id}`}>{project.name}</NameLink>}
-      />
-      <Button size="sm" busy={planning} onClick={() => void planNext()}>
-        {t(project.kind === 'course' ? 'attention.planLesson' : 'attention.planTask')}
-      </Button>
-    </>
+    <Button size="sm" busy={planning} onClick={() => void planNext()}>
+      {t(project.kind === 'course' ? 'attention.planLesson' : 'attention.planTask')}
+    </Button>
   );
 }
 

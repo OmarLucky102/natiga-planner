@@ -97,13 +97,13 @@ describe('the gate', () => {
 });
 
 describe('the shell', () => {
-  it('leads to the four places and marks the one that is open', async () => {
+  it('leads to the five places and marks the one that is open', async () => {
     fakeApi({ today: today() });
     const { router } = renderApp('/week/2027-01-02');
     const nav = await screen.findByRole('navigation', { name: 'شاشات البرنامج' });
     const links = within(nav).getAllByRole('link');
-    expect(links.map((link) => link.textContent)).toEqual(['اليوم', 'الأسبوع', 'السنة', 'المشاريع']);
-    expect(links.map((link) => link.getAttribute('aria-current'))).toEqual([null, 'page', null, null]);
+    expect(links.map((link) => link.textContent)).toEqual(['اليوم', 'الأسبوع', 'السنة', 'المشاريع', 'الفلوس']);
+    expect(links.map((link) => link.getAttribute('aria-current'))).toEqual([null, 'page', null, null, null]);
     await userEvent.click(within(nav).getByRole('link', { name: 'المشاريع' }));
     await screen.findByText('projects page');
     expect(router.state.location.pathname).toBe('/projects');

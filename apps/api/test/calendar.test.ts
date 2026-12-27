@@ -395,6 +395,7 @@ describe('attention', () => {
   const attention = async () =>
     (await server.client.ok('today')).attention.map((item) => {
       if (item.type === 'weekBehind') return [item.type, item.weekStart, item.planned, item.done];
+      if (item.type === 'due') return [item.type, item.project.name, item.dueDate, item.openTasks];
       if (item.type === 'idle') return [item.type, item.project.name, item.days];
       return [item.type, item.task.title];
     });
@@ -432,6 +433,23 @@ describe('attention', () => {
     await addTask('Closed', { projectId: await addProject('All finished', { createdAt: old }), finished: '2027-01-02 10:00' });
     await addTask('In the inbox');
     expect(await attention()).toEqual([['idle', 'Never touched', 50], ['idle', 'Finish 11 days ago', 11], ['idle', 'Session 10 days ago', 10]]);
+  });
+
+  it('names active projects that are late or due within a week, with or without open tasks', async () => {
+    await itIsNow('2027-02-20 23:30');
+    const late = await addProject('Late', { dueDate: '2027-02-19' });
+    await addTask('Open', { projectId: late });
+    await addTask('Open too', { projectId: late });
+    await addTask('Closed', { projectId: late, finished: '2027-02-01 10:00' });
+    await addProject('Empty', { dueDate: '2027-02-27' });
+    await addTask('Open', { projectId: await addProject('Later', { dueDate: '2027-02-28', createdAt: at('2027-02-19 12:00') }) });
+    await addProject('Starts later', { startDate: '2027-02-21', dueDate: '2027-02-22' });
+    await addProject('Paused', { status: 'paused', dueDate: '2027-02-19' });
+    await addProject('Done', { status: 'done', completedAt: at('2027-02-10 12:00'), dueDate: '2027-02-19' });
+    expect(await attention()).toEqual([['due', 'Late', '2027-02-19', 2], ['due', 'Empty', '2027-02-27', 0]]);
+    // After midnight in Cairo, still 20 February in UTC.
+    await itIsNow('2027-02-21 00:30');
+    expect((await attention()).map(([, name]) => name)).toEqual(['Late', 'Starts later', 'Empty', 'Later']);
   });
 
   it('looks at the last full week, by the first day of the week', async () => {

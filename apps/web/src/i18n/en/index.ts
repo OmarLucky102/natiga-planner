@@ -7,5 +7,6 @@ import projects from './projects';
 import task from './task';
 import money from './money';
 import labels from './labels';
+import search from './search';
 
-export const en = { common, account, today, week, year, projects, task, money, labels };
+export const en = { common, account, today, week, year, projects, task, money, labels, search };

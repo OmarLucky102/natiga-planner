@@ -14,7 +14,7 @@ export function ProjectList({ projects, label }: { projects: Project[]; label: s
   );
 }
 
-function ProjectRow({ project }: { project: Project }) {
+export function ProjectRow({ project }: { project: Project }) {
   const { t } = useText('projects');
   return (
     // The name's link covers the whole row.

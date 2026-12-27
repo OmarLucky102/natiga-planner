@@ -63,7 +63,7 @@ export function Unplanned({ projects, chosen, startsOpen, onChoose, tasks, days,
         {notice}
         {!notice && chosen && tasks.length === 0 && <EmptyNote>{t('unplanned.empty', { name: chosen.name })}</EmptyNote>}
         {!notice && tasks.length > 0 && (
-          <InSteps key={chosen?.id} tasks={tasks}>
+          <InSteps key={chosen?.id} items={tasks}>
             {(shown) => (
               <ul aria-labelledby={heading} className="divide-y divide-dashed divide-line border-t border-line xl:max-h-[70dvh] xl:overflow-y-auto">
                 {shown.map((task) => <DraggableRow key={task.id} task={task}><UnplannedRow task={task} days={days} /></DraggableRow>)}

@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { CalendarCheck, CalendarRange, Folder, Grid3x3, Settings, Wallet } from 'lucide-react';
+import { CalendarCheck, CalendarRange, Folder, Grid3x3, Search, Settings, Wallet } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useMatches } from 'react-router';
 import { useText } from '@/i18n';
@@ -12,6 +12,12 @@ const PLACES = [
   { to: '/year', name: 'year', icon: Grid3x3 },
   { to: '/projects', name: 'projects', icon: Folder },
   { to: '/money', name: 'money', icon: Wallet },
+] as const;
+
+/** Beside the places, on every size of screen. */
+const TOOLS = [
+  { to: '/search', name: 'search', icon: Search },
+  { to: '/settings', name: 'settings', icon: Settings },
 ] as const;
 
 /** What stays around every screen: one header, whose places move to a bar at the bottom on phones. */
@@ -56,16 +62,21 @@ export function Shell() {
           </nav>
           <div className="ms-auto flex min-w-0 items-center gap-4">
             <RunningNow />
-            <NavLink
-              to="/settings"
-              aria-label={t('nav.settings')}
-              title={t('nav.settings')}
-              className={({ isActive }) =>
-                clsx('inline-flex size-11 shrink-0 items-center justify-center rounded-control hover:bg-sunk', isActive ? 'text-pen' : 'text-soft')
-              }
-            >
-              <Settings aria-hidden className="size-5" />
-            </NavLink>
+            <div className="flex shrink-0">
+              {TOOLS.map(({ to, name, icon: Icon }) => (
+                <NavLink
+                  key={to}
+                  to={to}
+                  aria-label={t(`nav.${name}`)}
+                  title={t(`nav.${name}`)}
+                  className={({ isActive }) =>
+                    clsx('inline-flex size-11 items-center justify-center rounded-control hover:bg-sunk', isActive ? 'text-pen' : 'text-soft')
+                  }
+                >
+                  <Icon aria-hidden className="size-5" />
+                </NavLink>
+              ))}
+            </div>
           </div>
         </div>
       </header>

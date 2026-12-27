@@ -31,7 +31,7 @@ export class Calendar {
       this.reader.rows(userId, day),
       this.reader.livePlans(userId, lastWeekStart, addDays(lastWeekStart, 6)),
       this.reader.stuckTasks(userId),
-      this.reader.projectActivity(userId, now),
+      this.reader.projectActivity(userId, now, date),
     ]);
 
     const workedOn = rows.sessions.filter((session) => !session.endedAt || splitSession(day, session, now).length > 0);

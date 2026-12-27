@@ -15,7 +15,7 @@ const today = {
 
 async function open(answers: Parameters<typeof fakeApi>[0] = {}) {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-  const server = fakeApi({ listAreas: areas, today: { ...today, tasks: [], overdue: [], attention: [] }, ...answers });
+  const server = fakeApi({ listAreas: areas, listLabels: [], today: { ...today, tasks: [], overdue: [], attention: [] }, ...answers });
   const view = renderApp('/settings');
   await screen.findByRole('heading', { name: 'الإعدادات' });
   return { server, ...view };
