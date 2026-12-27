@@ -1,15 +1,19 @@
-import { type AttentionItem, daysBetween, type LocalDate, localDate, type ProjectRef, type Task } from '@life/contract';
+import { addDays, type AttentionItem, daysBetween, type LocalDate, localDate, type ProjectRef, type Task } from '@life/contract';
 
 const LONG_SESSION_MS = 4 * 60 * 60_000;
 export const STUCK_AFTER_POSTPONEMENTS = 3;
 const MIN_PLANNED_IN_WEEK = 3;
 const IDLE_DAYS = 10;
+/** The last day that is near enough to say that something is due on it. */
+export const dueSoon = (today: LocalDate): LocalDate => addDays(today, 7);
 const MAX_ITEMS = 5;
 
 export interface ProjectActivity {
   project: ProjectRef;
   createdAt: Date;
   startDate: LocalDate | null;
+  dueDate: LocalDate | null;
+  openTasks: number;
   lastSessionEnd: number | null;
   lastFinish: number | null;
 }
@@ -21,19 +25,26 @@ export interface AttentionInput {
   /** Open tasks of active projects, postponed `STUCK_AFTER_POSTPONEMENTS` times or more. */
   postponed: Task[];
   lastWeek: { weekStart: LocalDate; planned: number; done: number };
-  /** Active projects that have open tasks, without the inbox. */
+  /** Active projects that have open tasks or are due by `dueSoon`, without the inbox. */
   projects: ProjectActivity[];
 }
 
 export function attentionItems({ now, timeZone, running, postponed, lastWeek, projects }: AttentionInput): AttentionItem[] {
   const items: AttentionItem[] = [];
   if (running?.runningSince && now - Date.parse(running.runningSince) > LONG_SESSION_MS) items.push({ type: 'longRunning', task: running });
+  const today = localDate(now, timeZone);
+  const due = projects.flatMap(({ project, startDate, dueDate, openTasks }) =>
+    dueDate && dueDate <= dueSoon(today) && !(startDate && startDate > today) ? [{ project, dueDate, openTasks }] : [],
+  );
+  for (const item of due.sort((a, b) => daysBetween(b.dueDate, a.dueDate))) items.push({ type: 'due', ...item });
   for (const task of postponed.toSorted((a, b) => b.postponedCount - a.postponedCount)) {
     items.push({ type: 'postponed', task, count: task.postponedCount });
   }
   if (lastWeek.planned >= MIN_PLANNED_IN_WEEK && lastWeek.done * 2 < lastWeek.planned) items.push({ type: 'weekBehind', ...lastWeek });
-  const today = localDate(now, timeZone);
+  // One line about a project is enough, and its due date is the more urgent one.
+  const named = new Set(due.map(({ project }) => project.id));
   const idle = projects
+    .filter(({ project, openTasks }) => openTasks > 0 && !named.has(project.id))
     .map((activity) => ({ project: activity.project, days: idleDays(activity, today, timeZone) }))
     .filter(({ days }) => days >= IDLE_DAYS)
     .sort((a, b) => b.days - a.days);

@@ -147,6 +147,38 @@ describe('needs attention', () => {
     expect(await screen.findByText('المهمة دي وقفت خلاص.')).toBeInTheDocument();
   });
 
+  it('says when a project is due, and marks a late one', async () => {
+    const days = ['2027-01-02', '2027-01-04', TODAY, '2027-01-06', '2027-01-07', '2027-01-12'];
+    fakeApi({
+      today: aToday({ attention: days.map((dueDate, n) => ({ type: 'due', project: { ...course, id: anId(910 + n) }, dueDate, openTasks: 1 })) }),
+      listProjects: [],
+    });
+    renderScreen(<TodayPage />);
+    const items = within(await screen.findByRole('list', { name: 'محتاجة منك نظرة' })).getAllByRole('listitem');
+    expect(items.map((item) => item.querySelector('p')?.textContent)).toEqual([
+      'كورس SQL كان لازم يخلص من 3 أيام.', 'كورس SQL كان لازم يخلص امبارح.', 'كورس SQL لازم يخلص النهارده.',
+      'كورس SQL لازم يخلص بكرة.', 'كورس SQL لازم يخلص بعد يومين.', 'كورس SQL لازم يخلص بعد 7 أيام.',
+    ]);
+    expect(items.map((item) => item.querySelector('.text-red') !== null)).toEqual([true, true, false, false, false, false]);
+  });
+
+  it('plans the next task of a due project, or leads to it when it has none', async () => {
+    const task = aTask({ project: course });
+    const empty = { ...course, id: anId(902), kind: 'project' as const };
+    const server = fakeApi({
+      today: aToday({ attention: [{ type: 'due', project: course, dueDate: TODAY, openTasks: 1 }, { type: 'due', project: empty, dueDate: TODAY, openTasks: 0 }] }),
+      listProjects: [],
+      listTasks: [task],
+      moveTasks: [task],
+    });
+    renderScreen(<TodayPage />);
+    expect(await screen.findByRole('link', { name: 'افتح المشروع' })).toHaveAttribute('href', `/projects/${empty.id}`);
+    // One button only: the empty project has nothing to plan.
+    await press('حط الدرس الجاي النهارده');
+    await waitFor(() => expect(server.calls('moveTasks')[0]?.body).toEqual({ taskIds: [task.id], toDate: TODAY }));
+    expect(screen.queryByRole('button', { name: 'حط أول مهمة النهارده' })).not.toBeInTheDocument();
+  });
+
   it('plans the first lesson that is not already planned for today', async () => {
     const lessons = [1, 2].map((n) => aTask({ id: anId(n), title: `الدرس ${n}`, project: course, plannedDate: n === 1 ? TODAY : null }));
     const server = fakeApi({

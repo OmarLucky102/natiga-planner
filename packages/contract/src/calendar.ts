@@ -76,6 +76,8 @@ export type Day = z.infer<typeof zDay>;
 
 export const zAttentionItem = z.discriminatedUnion('type', [
   z.object({ type: z.literal('longRunning'), task: zTask }),
+  /** Due within a week, today, or already late. `openTasks` can be 0: nothing is left to do, or nothing was written down. */
+  z.object({ type: z.literal('due'), project: zProjectRef, dueDate: zLocalDate, openTasks: z.number().int() }),
   z.object({ type: z.literal('postponed'), task: zTask, count: z.number().int() }),
   z.object({ type: z.literal('idle'), project: zProjectRef, days: z.number().int() }),
   z.object({ type: z.literal('weekBehind'), weekStart: zLocalDate, planned: z.number().int(), done: z.number().int() }),

@@ -1,13 +1,13 @@
 import type { LocalDate, Task } from '@life/contract';
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, between, count, eq, gt, gte, inArray, isNotNull, isNull, lt, max, or, type SQL, sql } from 'drizzle-orm';
+import { and, asc, between, count, eq, gt, gte, inArray, isNotNull, isNull, lt, lte, max, or, type SQL, sql } from 'drizzle-orm';
 import { Database } from '../core/database.js';
 import { notFound } from '../core/errors.js';
 import type { InputOf } from '../core/http.js';
 import type { DayIndex } from '../core/time.js';
 import { areas, projects, taskPostponements, taskRepeats, tasks, timeEntries } from '../db/schema.js';
 import { readTasks } from '../work/task.reader.js';
-import { type ProjectActivity, STUCK_AFTER_POSTPONEMENTS } from './attention.js';
+import { dueSoon, type ProjectActivity, STUCK_AFTER_POSTPONEMENTS } from './attention.js';
 import type { ProjectProgress } from './day-details.js';
 import type { CalendarRows, FinishedRow, PlanRow, SessionRow } from './days.js';
 import type { Gap } from './streaks.js';
@@ -159,14 +159,17 @@ export class CalendarReader {
     return found.map((task) => ({ task, date: dates.get(task.id) ?? '' }));
   }
 
-  /** Active projects that have open tasks, without the inbox, and when something last happened in each. */
-  projectActivity(userId: string, now: number): Promise<ProjectActivity[]> {
+  /** Active projects that have open tasks or are due soon, without the inbox, and when something last happened in each. */
+  projectActivity(userId: string, now: number, today: LocalDate): Promise<ProjectActivity[]> {
     const ofProject = and(eq(tasks.userId, projects.userId), eq(tasks.projectId, projects.id));
+    const openTasks = sql<number>`(select count(*) from ${tasks} where ${ofProject} and ${tasks.completedAt} is null)`;
     return this.database.db
       .select({
         project: { id: projects.id, name: projects.name, kind: projects.kind, isInbox: projects.isInbox, color: areas.color },
         createdAt: projects.createdAt,
         startDate: projects.startDate,
+        dueDate: projects.dueDate,
+        openTasks,
         lastSessionEnd: sql<number | null>`(select max(coalesce(${timeEntries.endedAt}, ${now})) from ${tasks} cross join ${timeEntries} on ${taskOfEntry} where ${ofProject})`,
         lastFinish: sql<number | null>`(select max(${tasks.completedAt}) from ${tasks} where ${ofProject})`,
       })
@@ -177,7 +180,7 @@ export class CalendarReader {
           eq(projects.userId, userId),
           eq(projects.status, 'active'),
           eq(projects.isInbox, false),
-          sql`exists (select 1 from ${tasks} where ${ofProject} and ${tasks.completedAt} is null)`,
+          or(lte(projects.dueDate, dueSoon(today)), sql`exists (select 1 from ${tasks} where ${ofProject} and ${tasks.completedAt} is null)`),
         ),
       )
       .orderBy(asc(projects.createdAt), asc(projects.id));

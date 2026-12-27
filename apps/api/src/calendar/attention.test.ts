@@ -15,7 +15,7 @@ const task = (title: string, changes: Partial<Task> = {}): Task => ({
 });
 const runningFor = (ms: number) => task('Long', { status: 'running', runningSince: new Date(now - ms).toISOString() });
 const project = (name: string, changes: Partial<ProjectActivity> = {}): ProjectActivity => ({
-  project: ref(name), createdAt: new Date(at('2027-01-01')), startDate: null, lastSessionEnd: null, lastFinish: null, ...changes,
+  project: ref(name), createdAt: new Date(at('2027-01-01')), startDate: null, dueDate: null, openTasks: 1, lastSessionEnd: null, lastFinish: null, ...changes,
 });
 const attention = (some: Partial<AttentionInput>) =>
   attentionItems({
@@ -56,15 +56,46 @@ describe('attention', () => {
 
   it('never calls a project idle before it starts', () => expect(idleDays({ startDate: '2027-03-20' })).toEqual([]));
 
-  it('keeps the order: running, most postponed, last week, longest idle', () => {
+  it('names projects due within a week, today or before, earliest first', () => {
+    // Worked on just now, so none of them is idle.
+    const due = (name: string, dueDate: string | null, changes: Partial<ProjectActivity> = {}) => project(name, { dueDate, lastSessionEnd: now, ...changes });
     const items = attention({
+      projects: [due('In 8 days', '2027-02-28'), due('In 7 days', '2027-02-27'), due('Late', '2027-01-31'), due('Today', '2027-02-20', { openTasks: 0 }), due('Never', null)],
+    });
+    expect(items).toMatchObject([
+      { type: 'due', project: { name: 'Late' }, dueDate: '2027-01-31', openTasks: 1 },
+      { type: 'due', project: { name: 'Today' }, dueDate: '2027-02-20', openTasks: 0 },
+      { type: 'due', project: { name: 'In 7 days' }, dueDate: '2027-02-27', openTasks: 1 },
+    ]);
+    expect(items).toHaveLength(3);
+  });
+
+  it('does not name a due date before the project starts', () => {
+    const dueOn = (startDate: string) => attention({ projects: [project('P', { startDate, dueDate: '2027-02-25' })] }).map(({ type }) => type);
+    expect(dueOn('2027-02-21')).toEqual([]);
+    expect(dueOn('2027-02-20')).toEqual(['due']);
+  });
+
+  it('says one thing about a project that is both due and idle', () => {
+    expect(attention({ projects: [project('P', { dueDate: '2027-02-21' })] }).map(({ type }) => type)).toEqual(['due']);
+    // Too far away to be named, so what is said is that nothing happens.
+    expect(attention({ projects: [project('P', { dueDate: '2027-05-01' })] }).map(({ type }) => type)).toEqual(['idle']);
+  });
+
+  it('never calls a project without open tasks idle', () => expect(attention({ projects: [project('P', { openTasks: 0 })] })).toEqual([]));
+
+  it('keeps the order: running, due, most postponed, last week, longest idle', () => {
+    const input = {
       running: runningFor(5 * HOUR),
       postponed: [task('Three', { postponedCount: 3 }), task('Six', { postponedCount: 6 })],
       lastWeek: { weekStart: '2027-02-06', planned: 4, done: 0 },
       projects: [project('Newer', { createdAt: new Date(at('2027-02-01')) }), project('Older')],
-    });
-    expect(items.map((item) => (item.type === 'postponed' ? item.count : item.type))).toEqual(['longRunning', 6, 3, 'weekBehind', 'idle']);
-    expect(items.at(-1)).toMatchObject({ project: { name: 'Older' }, days: 50 });
+    } as const;
+    const order = (more: ProjectActivity[]) =>
+      attention({ ...input, postponed: [...input.postponed], projects: [...input.projects, ...more] }).map((item) => (item.type === 'postponed' ? item.count : item.type));
+    expect(order([])).toEqual(['longRunning', 6, 3, 'weekBehind', 'idle']);
+    expect(attention({ ...input, postponed: [], projects: [...input.projects] }).filter(({ type }) => type === 'idle')).toMatchObject([{ project: { name: 'Older' }, days: 50 }, { project: { name: 'Newer' } }]);
+    expect(order([project('Due', { dueDate: '2027-02-22' })])).toEqual(['longRunning', 'due', 6, 3, 'weekBehind']);
   });
 
   it('stops at 5 items', () => {
