@@ -1,11 +1,11 @@
 import { randomUUID } from 'node:crypto';
-import { MAX_COURSE_TASKS, type ProjectKind, type Task, type TaskDetail, todayIn, type User } from '@life/contract';
+import { type LocalDate, MAX_COURSE_TASKS, type ProjectKind, type Task, type TaskDetail, todayIn, type User } from '@life/contract';
 import { Inject, Injectable } from '@nestjs/common';
 import { and, count, desc, eq, inArray, isNotNull, isNull, type SQL, sql } from 'drizzle-orm';
 import { Database, type Tx } from '../core/database.js';
 import { notFound } from '../core/errors.js';
 import type { InputOf } from '../core/http.js';
-import { projects, tasks, taskPostponements, timeEntries } from '../db/schema.js';
+import { projects, taskLabels, tasks, taskPostponements, timeEntries } from '../db/schema.js';
 import { toTimeEntry } from './entries.js';
 import { invalid } from './invalid.js';
 import { hasLabel, setTaskLabels } from './labels.js';
@@ -135,6 +135,29 @@ export class Tasks {
         throw invalid('taskIds', 'These are not open tasks of one day');
       }
       await tx.update(tasks).set({ dayOrder: byId(tasks.id, new Map(ids.map((id, index) => [id, index + 1]))) }).where(ordered);
+    });
+  }
+
+  /** What the task is goes with it, but not what happened to it: its sessions, postponements, finish and repeating. */
+  copy(user: User, id: string, plannedDate: LocalDate): Promise<Task> {
+    return this.database.write(async (tx) => {
+      const now = new Date();
+      if (plannedDate < todayIn(user.timeZone, now)) throw pastDay('toDate');
+      const task = await tx
+        .select({
+          projectId: tasks.projectId, title: tasks.title, note: tasks.note, url: tasks.url,
+          plannedTime: tasks.plannedTime, plannedMinutes: tasks.plannedMinutes, priority: tasks.priority,
+        })
+        .from(tasks)
+        .where(ownTask(user.id, id))
+        .get();
+      if (!task) throw notFound('Task');
+      const { position } = await lastPlace(tx, user.id, eq(projects.id, task.projectId));
+      const copyId = randomUUID();
+      await tx.insert(tasks).values({ id: copyId, userId: user.id, ...task, plannedDate, position, createdAt: now, updatedAt: now });
+      const labelled = await tx.select({ labelId: taskLabels.labelId }).from(taskLabels).where(and(eq(taskLabels.userId, user.id), eq(taskLabels.taskId, id)));
+      if (labelled.length > 0) await tx.insert(taskLabels).values(labelled.map(({ labelId }) => ({ userId: user.id, taskId: copyId, labelId })));
+      return readTask(tx, user.id, copyId);
     });
   }
 

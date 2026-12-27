@@ -30,6 +30,11 @@ export class TasksController {
     return this.tasks.order(auth.user, body.taskIds);
   }
 
+  @Route('copyTask')
+  copy(@Input() { params, body }: InputOf<'copyTask'>, @CurrentAuth() auth: Auth) {
+    return this.tasks.copy(auth.user, params.id, body.toDate);
+  }
+
   @Route('skipTask')
   skip(@Input() { params }: InputOf<'skipTask'>, @CurrentAuth() auth: Auth) {
     return this.tasks.skip(auth.user, params.id);

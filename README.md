@@ -16,6 +16,10 @@ npm run dev
 Open http://localhost:5173 and create your account. The first account is the only one: registration closes after it.
 Only your own computer can open it: the server does not answer other devices on the network.
 
+### Put it on your phone
+
+Open the online address on the phone. iPhone: Safari, Share, Add to Home Screen. Android: Chrome, the menu, Install app.
+
 ### Back up and restore
 
 `npm run backup` writes a complete copy to `apps/api/data/backups`, also while the app is running. Keep copies on another disk.

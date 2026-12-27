@@ -8,7 +8,7 @@ import { expect, it } from 'vitest';
 
 const folder = fileURLToPath(new URL('../drizzle', import.meta.url));
 
-it('keeps everything that was recorded before the priorities came', async () => {
+it('keeps everything that was recorded with the first version', async () => {
   const dir = mkdtempSync(join(process.env.LIFE_TEST_DATA!, 'migrate-'));
   cpSync(folder, join(dir, 'first'), { recursive: true });
   const journal = join(dir, 'first/meta/_journal.json');
@@ -28,10 +28,11 @@ it('keeps everything that was recorded before the priorities came', async () => 
 
     const count = async (table: string) => Number((await client.execute(`select count(*) from ${table}`)).rows[0]![0]);
     for (const table of ['users', 'areas', 'projects', 'tasks', 'time_entries', 'task_postponements']) expect(await count(table), table).toBe(1);
-    expect((await client.execute('select priority, day_order from tasks')).rows[0]).toMatchObject({ priority: 'normal', day_order: null });
+    expect((await client.execute('select priority, day_order, planned_time from tasks')).rows[0]).toMatchObject({ priority: 'normal', day_order: null, planned_time: null });
     expect((await client.execute('select day_minutes from users')).rows[0]).toMatchObject({ day_minutes: 300 });
     expect((await client.execute('pragma foreign_key_check')).rows).toEqual([]);
     await expect(client.execute(`update tasks set priority = 'urgent'`)).rejects.toThrow(/CHECK/);
+    await expect(client.execute(`update tasks set planned_time = '9:30'`)).rejects.toThrow(/CHECK/);
   } finally {
     client.close();
   }

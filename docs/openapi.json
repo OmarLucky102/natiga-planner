@@ -3064,6 +3064,12 @@
                           }
                         ]
                       },
+                      "plannedTime": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      },
                       "plannedMinutes": {
                         "anyOf": [
                           {
@@ -3244,6 +3250,7 @@
                       "hasNote",
                       "project",
                       "plannedDate",
+                      "plannedTime",
                       "plannedMinutes",
                       "position",
                       "priority",
@@ -3323,6 +3330,17 @@
                         "type": "string",
                         "format": "date",
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "plannedTime": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
                       },
                       {
                         "type": "null"
@@ -3435,6 +3453,12 @@
                         {
                           "type": "null"
                         }
+                      ]
+                    },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
                       ]
                     },
                     "plannedMinutes": {
@@ -3617,6 +3641,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -3772,6 +3797,12 @@
                           {
                             "type": "null"
                           }
+                        ]
+                      },
+                      "plannedTime": {
+                        "type": [
+                          "string",
+                          "null"
                         ]
                       },
                       "plannedMinutes": {
@@ -3954,6 +3985,7 @@
                       "hasNote",
                       "project",
                       "plannedDate",
+                      "plannedTime",
                       "plannedMinutes",
                       "position",
                       "priority",
@@ -4125,6 +4157,12 @@
                         {
                           "type": "null"
                         }
+                      ]
+                    },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
                       ]
                     },
                     "plannedMinutes": {
@@ -4396,6 +4434,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -4489,6 +4528,17 @@
                         "type": "string",
                         "format": "date",
                         "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "plannedTime": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
                       },
                       {
                         "type": "null"
@@ -4666,6 +4716,12 @@
                         }
                       ]
                     },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "plannedMinutes": {
                       "anyOf": [
                         {
@@ -4846,6 +4902,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -5002,6 +5059,12 @@
                         }
                       ]
                     },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "plannedMinutes": {
                       "anyOf": [
                         {
@@ -5182,6 +5245,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -5307,6 +5371,12 @@
                         }
                       ]
                     },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "plannedMinutes": {
                       "anyOf": [
                         {
@@ -5487,6 +5557,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -5612,6 +5683,12 @@
                         }
                       ]
                     },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "plannedMinutes": {
                       "anyOf": [
                         {
@@ -5792,6 +5869,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -5917,6 +5995,12 @@
                         }
                       ]
                     },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "plannedMinutes": {
                       "anyOf": [
                         {
@@ -6097,6 +6181,339 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
+                    "plannedMinutes",
+                    "position",
+                    "priority",
+                    "labels",
+                    "repeat",
+                    "status",
+                    "completedAt",
+                    "trackedSeconds",
+                    "runningSince",
+                    "postponedCount"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/tasks/{id}/copy": {
+      "post": {
+        "operationId": "copyTask",
+        "summary": "Put a copy of a task on a day; the task itself stays as it is",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "toDate": {
+                    "type": "string",
+                    "format": "date",
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                  }
+                },
+                "required": [
+                  "toDate"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Put a copy of a task on a day; the task itself stays as it is",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "hasNote": {
+                      "type": "boolean"
+                    },
+                    "project": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid",
+                          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "project",
+                            "course"
+                          ]
+                        },
+                        "isInbox": {
+                          "type": "boolean"
+                        },
+                        "color": {
+                          "type": "string",
+                          "enum": [
+                            "blue",
+                            "violet",
+                            "amber",
+                            "teal",
+                            "slate",
+                            "brown",
+                            "pink"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "name",
+                        "kind",
+                        "isInbox",
+                        "color"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "plannedDate": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "plannedMinutes": {
+                      "anyOf": [
+                        {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "position": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "priority": {
+                      "type": "string",
+                      "enum": [
+                        "high",
+                        "normal",
+                        "low"
+                      ]
+                    },
+                    "labels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "color": {
+                            "type": "string",
+                            "enum": [
+                              "blue",
+                              "violet",
+                              "amber",
+                              "teal",
+                              "slate",
+                              "brown",
+                              "pink"
+                            ]
+                          },
+                          "icon": {
+                            "type": "string",
+                            "enum": [
+                              "tag",
+                              "star",
+                              "heart",
+                              "bolt",
+                              "idea",
+                              "wait",
+                              "phone",
+                              "cart",
+                              "book",
+                              "home"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "color",
+                          "icon"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "repeat": {
+                      "anyOf": [
+                        {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "every": {
+                                  "type": "string",
+                                  "const": "week"
+                                },
+                                "weekdays": {
+                                  "minItems": 1,
+                                  "maxItems": 7,
+                                  "type": "array",
+                                  "items": {
+                                    "type": "integer",
+                                    "minimum": 0,
+                                    "maximum": 6
+                                  }
+                                }
+                              },
+                              "required": [
+                                "every",
+                                "weekdays"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "every": {
+                                  "type": "string",
+                                  "const": "month"
+                                },
+                                "day": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 31
+                                }
+                              },
+                              "required": [
+                                "every",
+                                "day"
+                              ],
+                              "additionalProperties": false
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "todo",
+                        "started",
+                        "running",
+                        "done"
+                      ]
+                    },
+                    "completedAt": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "trackedSeconds": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "runningSince": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "format": "date-time",
+                          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "postponedCount": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "url",
+                    "hasNote",
+                    "project",
+                    "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -6222,6 +6639,12 @@
                         }
                       ]
                     },
+                    "plannedTime": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
                     "plannedMinutes": {
                       "anyOf": [
                         {
@@ -6402,6 +6825,7 @@
                     "hasNote",
                     "project",
                     "plannedDate",
+                    "plannedTime",
                     "plannedMinutes",
                     "position",
                     "priority",
@@ -7010,6 +7434,12 @@
                                   }
                                 ]
                               },
+                              "plannedTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
                               "plannedMinutes": {
                                 "anyOf": [
                                   {
@@ -7190,6 +7620,7 @@
                               "hasNote",
                               "project",
                               "plannedDate",
+                              "plannedTime",
                               "plannedMinutes",
                               "position",
                               "priority",
@@ -7382,6 +7813,12 @@
                                 }
                               ]
                             },
+                            "plannedTime": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
                             "plannedMinutes": {
                               "anyOf": [
                                 {
@@ -7562,6 +7999,7 @@
                             "hasNote",
                             "project",
                             "plannedDate",
+                            "plannedTime",
                             "plannedMinutes",
                             "position",
                             "priority",
@@ -7657,6 +8095,12 @@
                               }
                             ]
                           },
+                          "plannedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
                           "plannedMinutes": {
                             "anyOf": [
                               {
@@ -7837,6 +8281,7 @@
                           "hasNote",
                           "project",
                           "plannedDate",
+                          "plannedTime",
                           "plannedMinutes",
                           "position",
                           "priority",
@@ -7928,6 +8373,12 @@
                               }
                             ]
                           },
+                          "plannedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
                           "plannedMinutes": {
                             "anyOf": [
                               {
@@ -8108,6 +8559,7 @@
                           "hasNote",
                           "project",
                           "plannedDate",
+                          "plannedTime",
                           "plannedMinutes",
                           "position",
                           "priority",
@@ -8206,6 +8658,12 @@
                                       {
                                         "type": "null"
                                       }
+                                    ]
+                                  },
+                                  "plannedTime": {
+                                    "type": [
+                                      "string",
+                                      "null"
                                     ]
                                   },
                                   "plannedMinutes": {
@@ -8388,6 +8846,7 @@
                                   "hasNote",
                                   "project",
                                   "plannedDate",
+                                  "plannedTime",
                                   "plannedMinutes",
                                   "position",
                                   "priority",
@@ -8559,6 +9018,12 @@
                                       }
                                     ]
                                   },
+                                  "plannedTime": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
                                   "plannedMinutes": {
                                     "anyOf": [
                                       {
@@ -8739,6 +9204,7 @@
                                   "hasNote",
                                   "project",
                                   "plannedDate",
+                                  "plannedTime",
                                   "plannedMinutes",
                                   "position",
                                   "priority",
@@ -8833,6 +9299,19 @@
                             "properties": {
                               "type": {
                                 "type": "string",
+                                "const": "salary"
+                              }
+                            },
+                            "required": [
+                              "type"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
                                 "const": "weekBehind"
                               },
                               "weekStart": {
@@ -8858,8 +9337,333 @@
                               "done"
                             ],
                             "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "type": {
+                                "type": "string",
+                                "const": "limit"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "spent": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "monthlyLimit": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "type",
+                              "name",
+                              "spent",
+                              "monthlyLimit"
+                            ],
+                            "additionalProperties": false
                           }
                         ]
+                      }
+                    },
+                    "suggestions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "task": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid",
+                                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                              },
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "hasNote": {
+                                "type": "boolean"
+                              },
+                              "project": {
+                                "type": "object",
+                                "properties": {
+                                  "id": {
+                                    "type": "string",
+                                    "format": "uuid",
+                                    "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                  },
+                                  "name": {
+                                    "type": "string"
+                                  },
+                                  "kind": {
+                                    "type": "string",
+                                    "enum": [
+                                      "project",
+                                      "course"
+                                    ]
+                                  },
+                                  "isInbox": {
+                                    "type": "boolean"
+                                  },
+                                  "color": {
+                                    "type": "string",
+                                    "enum": [
+                                      "blue",
+                                      "violet",
+                                      "amber",
+                                      "teal",
+                                      "slate",
+                                      "brown",
+                                      "pink"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "id",
+                                  "name",
+                                  "kind",
+                                  "isInbox",
+                                  "color"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "plannedDate": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "plannedTime": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "plannedMinutes": {
+                                "anyOf": [
+                                  {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "position": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "priority": {
+                                "type": "string",
+                                "enum": [
+                                  "high",
+                                  "normal",
+                                  "low"
+                                ]
+                              },
+                              "labels": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "string",
+                                      "format": "uuid",
+                                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                                    },
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "color": {
+                                      "type": "string",
+                                      "enum": [
+                                        "blue",
+                                        "violet",
+                                        "amber",
+                                        "teal",
+                                        "slate",
+                                        "brown",
+                                        "pink"
+                                      ]
+                                    },
+                                    "icon": {
+                                      "type": "string",
+                                      "enum": [
+                                        "tag",
+                                        "star",
+                                        "heart",
+                                        "bolt",
+                                        "idea",
+                                        "wait",
+                                        "phone",
+                                        "cart",
+                                        "book",
+                                        "home"
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "id",
+                                    "name",
+                                    "color",
+                                    "icon"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "repeat": {
+                                "anyOf": [
+                                  {
+                                    "oneOf": [
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "every": {
+                                            "type": "string",
+                                            "const": "week"
+                                          },
+                                          "weekdays": {
+                                            "minItems": 1,
+                                            "maxItems": 7,
+                                            "type": "array",
+                                            "items": {
+                                              "type": "integer",
+                                              "minimum": 0,
+                                              "maximum": 6
+                                            }
+                                          }
+                                        },
+                                        "required": [
+                                          "every",
+                                          "weekdays"
+                                        ],
+                                        "additionalProperties": false
+                                      },
+                                      {
+                                        "type": "object",
+                                        "properties": {
+                                          "every": {
+                                            "type": "string",
+                                            "const": "month"
+                                          },
+                                          "day": {
+                                            "type": "integer",
+                                            "minimum": 1,
+                                            "maximum": 31
+                                          }
+                                        },
+                                        "required": [
+                                          "every",
+                                          "day"
+                                        ],
+                                        "additionalProperties": false
+                                      }
+                                    ]
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "todo",
+                                  "started",
+                                  "running",
+                                  "done"
+                                ]
+                              },
+                              "completedAt": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "trackedSeconds": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              },
+                              "runningSince": {
+                                "anyOf": [
+                                  {
+                                    "type": "string",
+                                    "format": "date-time",
+                                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+                                  },
+                                  {
+                                    "type": "null"
+                                  }
+                                ]
+                              },
+                              "postponedCount": {
+                                "type": "integer",
+                                "minimum": -9007199254740991,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "title",
+                              "url",
+                              "hasNote",
+                              "project",
+                              "plannedDate",
+                              "plannedTime",
+                              "plannedMinutes",
+                              "position",
+                              "priority",
+                              "labels",
+                              "repeat",
+                              "status",
+                              "completedAt",
+                              "trackedSeconds",
+                              "runningSince",
+                              "postponedCount"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "reason": {
+                            "type": "string",
+                            "enum": [
+                              "started",
+                              "important",
+                              "next"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "task",
+                          "reason"
+                        ],
+                        "additionalProperties": false
                       }
                     }
                   },
@@ -8869,7 +9673,8 @@
                     "running",
                     "tasks",
                     "overdue",
-                    "attention"
+                    "attention",
+                    "suggestions"
                   ],
                   "additionalProperties": false
                 }
@@ -9173,6 +9978,12 @@
                               }
                             ]
                           },
+                          "plannedTime": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
                           "plannedMinutes": {
                             "anyOf": [
                               {
@@ -9353,6 +10164,7 @@
                           "hasNote",
                           "project",
                           "plannedDate",
+                          "plannedTime",
                           "plannedMinutes",
                           "position",
                           "priority",
@@ -9546,6 +10358,12 @@
                                     }
                                   ]
                                 },
+                                "plannedTime": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ]
+                                },
                                 "plannedMinutes": {
                                   "anyOf": [
                                     {
@@ -9726,6 +10544,7 @@
                                 "hasNote",
                                 "project",
                                 "plannedDate",
+                                "plannedTime",
                                 "plannedMinutes",
                                 "position",
                                 "priority",
@@ -10059,6 +10878,660 @@
                 }
               }
             }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weeks/{date}/sheet": {
+      "get": {
+        "operationId": "weekSheet",
+        "summary": "What is written on the paper of a week: goals, water, notes, scores and the review",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "What is written on the paper of a week: goals, water, notes, scores and the review",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "start": {
+                      "type": "string",
+                      "format": "date",
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                    },
+                    "days": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "date": {
+                            "type": "string",
+                            "format": "date",
+                            "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                          },
+                          "score": {
+                            "anyOf": [
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "planned": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "done": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  },
+                                  "extra": {
+                                    "type": "integer",
+                                    "minimum": -9007199254740991,
+                                    "maximum": 9007199254740991
+                                  }
+                                },
+                                "required": [
+                                  "planned",
+                                  "done",
+                                  "extra"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          },
+                          "water": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "note": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "date",
+                          "score",
+                          "water",
+                          "note"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "goals": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid",
+                            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "exercise",
+                              "care",
+                              "challenge"
+                            ]
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "target": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "done": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          },
+                          "atMost": {
+                            "type": "boolean"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "kind",
+                          "title",
+                          "target",
+                          "done",
+                          "atMost"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "gratitude": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "good": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "bad": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "lessons": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "before": {
+                      "type": "object",
+                      "properties": {
+                        "lessons": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "goals": {
+                          "type": "integer",
+                          "minimum": -9007199254740991,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "lessons",
+                        "goals"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "days",
+                    "goals",
+                    "gratitude",
+                    "good",
+                    "bad",
+                    "lessons",
+                    "before"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "saveWeekSheet",
+        "summary": "Write the review of a week",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "gratitude": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "good": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "bad": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "lessons": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Write the review of a week"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/days/{date}/page": {
+      "patch": {
+        "operationId": "saveDayPage",
+        "summary": "Write the water and the note of a day",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "water": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 8
+                  },
+                  "note": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 5000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Write the water and the note of a day"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weeks/{date}/goals": {
+      "post": {
+        "operationId": "createWeekGoal",
+        "summary": "Add a goal to a week",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "exercise",
+                      "care",
+                      "challenge"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "target": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "atMost": {
+                    "default": false,
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "title"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Add a goal to a week",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "exercise",
+                        "care",
+                        "challenge"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "done": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "atMost": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "title",
+                    "target",
+                    "done",
+                    "atMost"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/weeks/{date}/goals/repeat": {
+      "post": {
+        "operationId": "repeatWeekGoals",
+        "summary": "Take over the goals of the week before",
+        "parameters": [
+          {
+            "name": "date",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Take over the goals of the week before"
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/goals/{id}": {
+      "patch": {
+        "operationId": "updateWeekGoal",
+        "summary": "Mark steps of a goal, or change it",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "target": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  },
+                  "done": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 13
+                  },
+                  "atMost": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Mark steps of a goal, or change it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid",
+                      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "exercise",
+                        "care",
+                        "challenge"
+                      ]
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "target": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "done": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "atMost": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "kind",
+                    "title",
+                    "target",
+                    "done",
+                    "atMost"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWeekGoal",
+        "summary": "Delete a goal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Delete a goal"
           },
           "default": {
             "description": "Error",

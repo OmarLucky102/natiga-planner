@@ -15,4 +15,6 @@
   // Same rule as src/app/theme.ts: without a choice, follow the device.
   var dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
   root.dataset.theme = dark ? 'dark' : 'light';
+  var bar = document.querySelector('meta[name="theme-color"]');
+  if (bar) bar.content = dark ? '#0f1524' : '#fcfdff';
 })();

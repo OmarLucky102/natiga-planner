@@ -1,6 +1,8 @@
 export default {
   range: 'من {{from}} لـ {{to}}',
   move: 'الانتقال بين الأسابيع',
+  views: 'شكل الأسبوع',
+  view: { board: 'الخطة', sheet: 'الورقة' },
   previous: 'الأسبوع اللي قبله',
   next: 'الأسبوع اللي بعده',
   thisWeek: 'الأسبوع ده',

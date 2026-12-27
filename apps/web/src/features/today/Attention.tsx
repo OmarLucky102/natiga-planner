@@ -4,6 +4,7 @@ import { Play } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { Link } from 'react-router';
 import { useToday } from '@/app/session';
+import { useAmountText } from '@/features/money/amounts';
 import { StopDialog } from '@/features/task/StopDialog';
 import { useText } from '@/i18n';
 import { api, serverNow } from '@/lib/api';
@@ -32,8 +33,8 @@ export function Attention({ items }: { items: AttentionItem[] }) {
 }
 
 function keyOf(item: AttentionItem): string {
-  if (item.type === 'weekBehind') return item.type;
-  return `${item.type} ${'project' in item ? item.project.id : item.task.id}`;
+  const about = 'project' in item ? item.project.id : 'task' in item ? item.task.id : '';
+  return `${item.type} ${about}`;
 }
 
 function Item({ item }: { item: AttentionItem }) {
@@ -42,6 +43,8 @@ function Item({ item }: { item: AttentionItem }) {
     case 'due': return <Due project={item.project} dueDate={item.dueDate} openTasks={item.openTasks} />;
     case 'postponed': return <Postponed task={item.task} count={item.count} />;
     case 'idle': return <Idle project={item.project} days={item.days} />;
+    case 'salary': return <Salary />;
+    case 'limit': return <Limit name={item.name} spent={item.spent} monthlyLimit={item.monthlyLimit} />;
     case 'weekBehind': return <WeekBehind weekStart={item.weekStart} planned={item.planned} done={item.done} />;
   }
 }
@@ -154,6 +157,28 @@ function PlanNext({ project }: { project: ProjectRef }) {
     <Button size="sm" busy={planning} onClick={() => void planNext()}>
       {t(project.kind === 'course' ? 'attention.planLesson' : 'attention.planTask')}
     </Button>
+  );
+}
+
+function Salary() {
+  const { t } = useText('today');
+  return (
+    <>
+      <Sentence text={t('attention.salary', { name: GAP })} link={<NameLink to="/money">{t('attention.salaryName')}</NameLink>} />
+      <Link to="/money" className={buttonStyle('quiet', 'sm')}>{t('attention.addSalary')}</Link>
+    </>
+  );
+}
+
+function Limit({ name, spent, monthlyLimit }: { name: string; spent: number; monthlyLimit: number }) {
+  const { t } = useText('today');
+  const amountText = useAmountText();
+  const text = t(spent > monthlyLimit ? 'attention.overLimit' : 'attention.nearLimit', { name: GAP, spent: amountText(spent), limit: amountText(monthlyLimit) });
+  return (
+    <>
+      <Sentence text={text} link={<NameLink to="/money">{name}</NameLink>} />
+      <Link to="/money" className={buttonStyle('quiet', 'sm')}>{t('attention.openMoney')}</Link>
+    </>
   );
 }
 

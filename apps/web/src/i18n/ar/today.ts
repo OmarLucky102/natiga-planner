@@ -64,5 +64,21 @@ export default {
     weekBehind_many: '{{name}} خلصت {{done}} من {{count}} مهمة كانت في الخطة.',
     weekBehind_other: '{{name}} خلصت {{done}} من {{count}} مهمة كانت في الخطة.',
     planWeek: 'رتّب الأسبوع ده',
+    salary: '{{name}} نزل؟ لسه ما سجّلتوش.',
+    salaryName: 'المرتب',
+    addSalary: 'سجّل المرتب',
+    nearLimit: 'قرّبت من حد «{{name}}»: صرفت {{spent}} من {{limit}}.',
+    overLimit: 'عدّيت حد «{{name}}»: صرفت {{spent}} والحد {{limit}}.',
+    openMoney: 'افتح الفلوس',
+  },
+
+  suggestions: {
+    title: 'ممكن تعملها النهارده',
+    started: 'اشتغلت فيها {{time}} ولسه ما خلصتش',
+    important: 'أولويتها عالية ومن غير يوم',
+    next: 'المهمة الجاية في المشروع',
+    next_course: 'الدرس الجاي في الكورس',
+    add: 'النهارده',
+    addNamed: 'حط «{{title}}» النهارده',
   },
 };

@@ -3,6 +3,7 @@ import { Pause } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { useText } from '@/i18n';
 import { useApi } from '@/lib/data';
+import { useHourAlarm } from './useHourAlarm';
 import { useShownTask } from '@/tasks/guesses';
 import { LiveTimer } from '@/tasks/LiveTimer';
 import { useTaskActions } from '@/tasks/useTaskActions';
@@ -13,7 +14,19 @@ export function RunningNow() {
   const onToday = useLocation().pathname === '/';
   const today = useApi('today', undefined, { enabled: !onToday });
   const running = today.data?.running;
-  return running && !onToday ? <RunningTask key={running.id} task={running} /> : null;
+  if (!running) return null;
+  return (
+    <>
+      <HourAlarm task={running} />
+      {!onToday && <RunningTask key={running.id} task={running} />}
+    </>
+  );
+}
+
+function HourAlarm({ task }: { task: Task }) {
+  const shown = useShownTask(task);
+  useHourAlarm(shown.status === 'running' ? shown : undefined);
+  return null;
 }
 
 function RunningTask({ task }: { task: Task }) {

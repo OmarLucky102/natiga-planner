@@ -80,9 +80,22 @@ export const zAttentionItem = z.discriminatedUnion('type', [
   z.object({ type: z.literal('due'), project: zProjectRef, dueDate: zLocalDate, openTasks: z.number().int() }),
   z.object({ type: z.literal('postponed'), task: zTask, count: z.number().int() }),
   z.object({ type: z.literal('idle'), project: zProjectRef, days: z.number().int() }),
+  /** Payday has been, and the salary is not written down. */
+  z.object({ type: z.literal('salary') }),
   z.object({ type: z.literal('weekBehind'), weekStart: zLocalDate, planned: z.number().int(), done: z.number().int() }),
+  /** A category at 80% of its monthly limit or more. In hundredths, as in Money. */
+  z.object({ type: z.literal('limit'), name: z.string(), spent: z.number().int(), monthlyLimit: z.number().int() }),
 ]);
 export type AttentionItem = z.infer<typeof zAttentionItem>;
+
+/**
+ * A task without a day that could be done today, and why this one:
+ * started   — worked on, and not finished
+ * important — high priority
+ * next      — the next one of a project or course that is moving, when none of its tasks has a day
+ */
+export const zSuggestion = z.object({ task: zTask, reason: z.enum(['started', 'important', 'next']) });
+export type Suggestion = z.infer<typeof zSuggestion>;
 
 export const zToday = z.object({
   date: zLocalDate,
@@ -93,6 +106,8 @@ export const zToday = z.object({
   /** Open tasks of active projects planned for an earlier day and not worked on today, oldest first. Never repeats `tasks`. */
   overdue: z.array(zTask),
   attention: z.array(zAttentionItem),
+  /** At most 3, which together still fit in today. None while there are late tasks. */
+  suggestions: z.array(zSuggestion),
 });
 export type Today = z.infer<typeof zToday>;
 

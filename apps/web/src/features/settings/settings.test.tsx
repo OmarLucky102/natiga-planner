@@ -9,13 +9,13 @@ const area = (n: number, name: string, parts: Partial<Area> = {}): Area =>
 const areas = [area(0, 'شخصي', { projectCount: 1 }), area(1, 'شغل', { color: 'blue', projectCount: 3 }), area(2, 'صحة', { color: 'teal' })];
 
 const today = {
-  date: '2027-01-05', running: null, tasks: [], overdue: [], attention: [],
+  date: '2027-01-05', running: null, tasks: [], overdue: [], attention: [], suggestions: [],
   summary: { date: '2027-01-05', state: 'open', trackedSeconds: 0, doneCount: 0, plannedCount: 0 },
 } as const;
 
 async function open(answers: Parameters<typeof fakeApi>[0] = {}) {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
-  const server = fakeApi({ listAreas: areas, listLabels: [], today: { ...today, tasks: [], overdue: [], attention: [] }, ...answers });
+  const server = fakeApi({ listAreas: areas, listLabels: [], today: { ...today, tasks: [], overdue: [], attention: [], suggestions: [] }, ...answers });
   const view = renderApp('/settings');
   await screen.findByRole('heading', { name: 'الإعدادات' });
   return { server, ...view };
@@ -88,6 +88,18 @@ it('changes the theme at once and remembers it on this device', async () => {
   await userEvent.selectOptions(screen.getByLabelText('الألوان'), 'غامق');
   expect(document.documentElement.dataset.theme).toBe('dark');
   expect(localStorage.getItem('theme')).toBe('dark');
+});
+
+it('turns the sounds off and on at once and remembers it on this device', async () => {
+  await open();
+  const sounds = screen.getByRole('checkbox', { name: 'أصوات البرنامج' });
+  expect(sounds).toBeChecked();
+  await userEvent.click(sounds);
+  expect(sounds).not.toBeChecked();
+  expect(localStorage.getItem('sounds')).toBe('off');
+  await userEvent.click(sounds);
+  expect(sounds).toBeChecked();
+  expect(localStorage.getItem('sounds')).toBe('on');
 });
 
 describe('changing the password', () => {

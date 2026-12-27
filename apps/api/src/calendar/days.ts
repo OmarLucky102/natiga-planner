@@ -1,4 +1,4 @@
-import { type DayState, type DaySummary, type LocalDate, localDate } from '@life/contract';
+import { type DayScore, type DayState, type DaySummary, type LocalDate, localDate } from '@life/contract';
 import type { DayIndex } from '../core/time.js';
 
 export interface SessionRow {
@@ -76,6 +76,18 @@ export function weekProgress(week: DayIndex, plans: PlanRow[]): { planned: numbe
   const dates = new Set(week.days.map((day) => day.date));
   const planned = [...plannedTasks(plans.filter((plan) => dates.has(plan.date)), week.span.start).values()];
   return { planned: planned.length, done: planned.filter((plan) => plan.completedAt && plan.completedAt.getTime() < week.span.end).length };
+}
+
+/** How each day went by its own plan: only days on which something was planned or finished. */
+export function dayScores(index: DayIndex, rows: CalendarRows): Map<LocalDate, DayScore> {
+  return new Map(
+    index.days.flatMap(({ date, span }) => {
+      const planned = plannedTasks(rows.plans.filter((plan) => plan.date === date), span.start);
+      const done = [...planned.values()].filter(({ completedAt }) => completedAt && completedAt.getTime() < span.end).length;
+      const extra = rows.finished.filter(({ taskId, completedAt }) => index.dateOf(completedAt) === date && !planned.has(taskId)).length;
+      return planned.size + extra > 0 ? [[date, { planned: planned.size, done, extra }] as const] : [];
+    }),
+  );
 }
 
 function dayState({ date, today, worked, planned }: { date: LocalDate; today: LocalDate; worked: boolean; planned: boolean }): DayState {

@@ -131,6 +131,8 @@ export const tasks = sqliteTable(
     note: text('note'),
     url: text('url'),
     plannedDate: text('planned_date'),
+    /** `09:30`. A task with a time is an appointment. */
+    plannedTime: text('planned_time'),
     plannedMinutes: integer('planned_minutes'),
     position: integer('position').notNull(),
     priority: text('priority', { enum: ['high', 'normal', 'low'] }).notNull().default('normal'),
@@ -148,6 +150,7 @@ export const tasks = sqliteTable(
     index('tasks_by_completed_at').on(t.userId, t.completedAt),
     check('tasks_planned_date', isDate('planned_date')),
     check('tasks_priority', sql.raw(`priority in ('high', 'normal', 'low')`)),
+    check('tasks_planned_time', sql.raw(`planned_time is null or planned_time glob '[0-2][0-9]:[0-5][0-9]'`)),
     check('tasks_planned_minutes', sql.raw('planned_minutes is null or planned_minutes between 1 and 1440')),
   ],
 );
@@ -307,5 +310,63 @@ export const projectLabels = sqliteTable(
     foreignKey({ name: 'project_labels_project', columns: [t.userId, t.projectId], foreignColumns: [projects.userId, projects.id] }).onDelete('cascade'),
     foreignKey({ name: 'project_labels_label', columns: [t.userId, t.labelId], foreignColumns: [labels.userId, labels.id] }).onDelete('cascade'),
     index('project_labels_by_label').on(t.userId, t.labelId),
+  ],
+);
+
+/** What the person wrote about a week: thanks, and the review at its end. `week_start` is the day it began on. */
+export const weekSheets = sqliteTable(
+  'week_sheets',
+  {
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    weekStart: text('week_start').notNull(),
+    gratitude: text('gratitude'),
+    good: text('good'),
+    bad: text('bad'),
+    lessons: text('lessons'),
+    updatedAt: updatedAt(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.weekStart] }), check('week_sheets_week_start', isDate('week_start'))],
+);
+
+/** Goals of one week. The next week starts without any, or takes them over with nothing done. */
+export const weekGoals = sqliteTable(
+  'week_goals',
+  {
+    id: id(),
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    weekStart: text('week_start').notNull(),
+    kind: text('kind', { enum: ['exercise', 'care', 'challenge'] }).notNull(),
+    title: text('title').notNull(),
+    target: integer('target').notNull(),
+    done: integer('done').notNull().default(0),
+    /** The target is a limit instead of something to reach. Only then `done` can be one more: the limit was passed. */
+    atMost: integer('at_most', { mode: 'boolean' }).notNull().default(false),
+    position: integer('position').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    index('week_goals_by_week').on(t.userId, t.weekStart),
+    check('week_goals_kind', sql.raw(`kind in ('exercise', 'care', 'challenge')`)),
+    check('week_goals_done', sql.raw('target between 1 and 12 and done between 0 and target + at_most')),
+    check('week_goals_week_start', isDate('week_start')),
+  ],
+);
+
+/** What the person wrote about a day. */
+export const dayPages = sqliteTable(
+  'day_pages',
+  {
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    date: text('date').notNull(),
+    /** Glasses. */
+    water: integer('water').notNull().default(0),
+    note: text('note'),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.date] }),
+    check('day_pages_water', sql.raw('water between 0 and 8')),
+    check('day_pages_date', isDate('date')),
   ],
 );

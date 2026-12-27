@@ -53,7 +53,7 @@ export async function createNext(tx: Tx, user: User, taskId: string, now: Date):
   const row = await tx
     .select({
       projectId: tasks.projectId, title: tasks.title, note: tasks.note, url: tasks.url, priority: tasks.priority,
-      plannedMinutes: tasks.plannedMinutes, plannedDate: tasks.plannedDate, status: projects.status,
+      plannedTime: tasks.plannedTime, plannedMinutes: tasks.plannedMinutes, plannedDate: tasks.plannedDate, status: projects.status,
       position: sql<number>`${lastPosition} + 1`,
     })
     .from(tasks)

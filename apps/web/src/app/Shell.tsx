@@ -3,6 +3,7 @@ import { CalendarCheck, CalendarRange, Folder, Grid3x3, Search, Settings, Wallet
 import { useEffect, useRef } from 'react';
 import { NavLink, Outlet, ScrollRestoration, useMatches } from 'react-router';
 import { useText } from '@/i18n';
+import { prepareSounds } from '@/lib/sounds';
 import { RunningNow } from './RunningNow';
 import { Logo } from '@/ui/Logo';
 
@@ -25,6 +26,7 @@ export function Shell() {
   const { t } = useText();
   const main = useRef<HTMLElement>(null);
   useFocusOnNewScreen(main);
+  useEffect(prepareSounds, []);
 
   return (
     <>

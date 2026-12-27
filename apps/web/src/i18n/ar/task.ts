@@ -14,6 +14,8 @@ export default {
 
   details: 'التفاصيل',
   name: 'اسم المهمة',
+  appointment: 'ميعاد الساعة',
+  appointmentHint: 'سيبه فاضي لو مالهاش ميعاد.',
   estimate: 'الوقت المتوقع بالدقايق',
   estimateHint: 'سيبه فاضي لو مش عارف.',
   estimateIs: 'يعني {{time}}.',

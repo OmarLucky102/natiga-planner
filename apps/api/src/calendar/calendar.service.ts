@@ -7,11 +7,13 @@ import { Database } from '../core/database.js';
 import { DayIndex } from '../core/time.js';
 import { projects, tasks } from '../db/schema.js';
 import { inDayOrder, readTasks } from '../work/task.reader.js';
-import { attentionItems } from './attention.js';
+import { moneySigns } from '../money/money-signs.js';
+import { attentionItems, isMoving } from './attention.js';
 import { CalendarReader, type WorkFilter } from './calendar.reader.js';
 import { dayDetails } from './day-details.js';
 import { splitSession, summarizeDay, summarizeDays, trackedSeconds, weekProgress } from './days.js';
 import { streakBefore, yearStreaks } from './streaks.js';
+import { suggestTasks } from './suggestions.js';
 
 @Injectable()
 export class Calendar {
@@ -20,23 +22,26 @@ export class Calendar {
     @Inject(CalendarReader) private readonly reader: CalendarReader,
   ) {}
 
-  async today({ id: userId, timeZone, weekStart }: User): Promise<Today> {
+  async today(user: User): Promise<Today> {
+    const { id: userId, timeZone, weekStart, dayMinutes } = user;
     const { db } = this.database;
     const now = Date.now();
     const date = localDate(now, timeZone);
     const day = new DayIndex(date, date, timeZone);
     const lastWeekStart = addDays(startOfWeek(date, weekStart), -7);
     const lastWeek = new DayIndex(lastWeekStart, addDays(lastWeekStart, 6), timeZone);
-    const [rows, lastWeekPlans, postponed, projectActivity] = await Promise.all([
+    const [rows, lastWeekPlans, postponed, projectActivity, money] = await Promise.all([
       this.reader.rows(userId, day),
       this.reader.livePlans(userId, lastWeekStart, addDays(lastWeekStart, 6)),
       this.reader.stuckTasks(userId),
       this.reader.projectActivity(userId, now, date),
+      moneySigns(db, user, date),
     ]);
 
     const workedOn = rows.sessions.filter((session) => !session.endedAt || splitSession(day, session, now).length > 0);
     const touched = [...new Set([...workedOn, ...rows.finished].map((row) => row.taskId))];
-    const [todayTasks, overdue] = await Promise.all([
+    const moving = projectActivity.filter((activity) => isMoving(activity, date, timeZone)).map(({ project }) => project.id);
+    const [todayTasks, overdue, waiting] = await Promise.all([
       readTasks(db, userId, or(eq(tasks.plannedDate, date), inArray(tasks.id, touched)), { orderBy: inDayOrder }),
       readTasks(
         db,
@@ -44,21 +49,34 @@ export class Calendar {
         and(isNull(tasks.completedAt), lt(tasks.plannedDate, date), eq(projects.status, 'active'), notInArray(tasks.id, touched)),
         { orderBy: [asc(tasks.plannedDate), ...inDayOrder] },
       ),
+      this.reader.waiting(userId, date, moving, touched),
     ]);
     const running = todayTasks.find((task) => task.runningSince !== null) ?? null;
+    const summary = summarizeDay(day, rows, now);
+    const attention = attentionItems({
+      now,
+      timeZone,
+      running,
+      postponed,
+      lastWeek: { weekStart: lastWeekStart, ...weekProgress(lastWeek, lastWeekPlans) },
+      projects: projectActivity,
+      money,
+    });
     return {
       date,
-      summary: summarizeDay(day, rows, now),
+      summary,
       running,
       tasks: todayTasks,
       overdue,
-      attention: attentionItems({
-        now,
-        timeZone,
-        running,
-        postponed,
-        lastWeek: { weekStart: lastWeekStart, ...weekProgress(lastWeek, lastWeekPlans) },
-        projects: projectActivity,
+      attention,
+      suggestions: suggestTasks({
+        waiting,
+        planned: todayTasks.filter((task) => task.status !== 'done' && (task.plannedDate === date || task.status === 'running')),
+        hasLate: overdue.length > 0,
+        attention,
+        workedSeconds: summary.trackedSeconds,
+        dayMinutes,
+        secondsLeft: (day.span.end - now) / 1000,
       }),
     };
   }

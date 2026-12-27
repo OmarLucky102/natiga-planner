@@ -44,5 +44,21 @@ export default {
     weekBehind_one: '{{name}} you finished {{done}} of the one task you planned.',
     weekBehind_other: '{{name}} you finished {{done}} of the {{count}} tasks you planned.',
     planWeek: 'Plan this week',
+    salary: 'Has your {{name}} come in? It is not written down yet.',
+    salaryName: 'salary',
+    addSalary: 'Add the salary',
+    nearLimit: 'You are close to the limit for “{{name}}”: {{spent}} of {{limit}} spent.',
+    overLimit: 'You are over the limit for “{{name}}”: {{spent}} spent, and the limit is {{limit}}.',
+    openMoney: 'Open Money',
+  },
+
+  suggestions: {
+    title: 'You could do these today',
+    started: 'Worked on for {{time}}, not finished yet',
+    important: 'High priority, without a day',
+    next: 'Next in the project',
+    next_course: 'Next lesson of the course',
+    add: 'Today',
+    addNamed: 'Plan “{{title}}” for today',
   },
 };

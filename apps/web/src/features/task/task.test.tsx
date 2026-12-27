@@ -417,7 +417,7 @@ describe('the page', () => {
       getTask: refuse('INTERNAL'), listProjects: [],
       today: {
         date: '2027-01-05', summary: { date: '2027-01-05', state: 'open', trackedSeconds: 0, doneCount: 0, plannedCount: 0 },
-        running: null, tasks: [], overdue: [], attention: [],
+        running: null, tasks: [], overdue: [], attention: [], suggestions: [],
       },
     });
     renderApp(`/tasks/${task.id}`);

@@ -2,6 +2,8 @@ import { z } from 'zod';
 
 export const zId = z.uuid();
 export const zLocalDate = z.iso.date();
+/** Clock time of a day, `09:30`. */
+export const zTime = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 /** UTC instant, always with a trailing `Z`. */
 export const zInstant = z.iso.datetime();
 export const zTitle = z.string().trim().min(1).max(200);

@@ -32,6 +32,21 @@ describe('the theme', () => {
     expect(root.dataset.theme).toBe(expected);
   });
 
+  it('colors the bar of the phone too', () => {
+    const bar = document.head.appendChild(Object.assign(document.createElement('meta'), { name: 'theme-color' }));
+    deviceDark = false;
+    load();
+    const light = bar.content;
+    const { result } = renderHook(useTheme);
+    act(() => result.current[1]('dark'));
+    expect(bar.content).not.toBe(light);
+    const dark = bar.content;
+    bar.content = '';
+    load();
+    expect(bar.content).toBe(dark);
+    bar.remove();
+  });
+
   it('is applied before the first paint even when storage is blocked', () => {
     deviceDark = true;
     vi.stubGlobal('localStorage', { getItem() { throw new Error('blocked'); }, clear() {} });

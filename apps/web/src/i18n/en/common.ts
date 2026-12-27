@@ -33,6 +33,7 @@ export default {
   today: 'Today',
   tomorrow: 'Tomorrow',
   yesterday: 'yesterday',
+  at: 'At {{time}}',
   noDay: 'No day',
   pickDay: 'Pick a day',
   day: 'Day',
@@ -44,6 +45,8 @@ export default {
   finishTask: 'Finished “{{title}}”',
   taskMenu: 'Options for “{{title}}”',
   runningNow: 'Running now',
+  hourPassed: 'You have worked on “\u2068{{title}}\u2069” for an hour without a pause.',
+  sounds: 'Sounds',
 
   underMinute: 'under a minute',
   tracked: 'Worked {{time}}',

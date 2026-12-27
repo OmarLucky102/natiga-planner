@@ -38,7 +38,8 @@ export default {
     dayMinutesNone: 'No limit',
     saved: 'Saved',
 
-    look: 'Appearance',
+    look: 'Look and sound',
+    soundsHint: 'Tearing, sticking and turning weeks, a finished task, and an hour of work on one. Only on this device.',
     theme: 'Colors',
     system: 'Same as the device',
     light: 'Light',

@@ -10,7 +10,7 @@ const HOUR = 3_600_000;
 
 const ref = (name: string) => ({ id: randomUUID(), name, kind: 'project' as const, isInbox: false, color: 'blue' as const });
 const task = (title: string, changes: Partial<Task> = {}): Task => ({
-  id: randomUUID(), title, url: null, hasNote: false, project: ref('Home'), plannedDate: null, plannedMinutes: null, position: 1,
+  id: randomUUID(), title, url: null, hasNote: false, project: ref('Home'), plannedDate: null, plannedTime: null, plannedMinutes: null, position: 1,
   status: 'todo', completedAt: null, trackedSeconds: 0, runningSince: null, postponedCount: 0, ...changes,
 });
 const runningFor = (ms: number) => task('Long', { status: 'running', runningSince: new Date(now - ms).toISOString() });
@@ -19,7 +19,8 @@ const project = (name: string, changes: Partial<ProjectActivity> = {}): ProjectA
 });
 const attention = (some: Partial<AttentionInput>) =>
   attentionItems({
-    now, timeZone: cairo, running: null, postponed: [], lastWeek: { weekStart: '2027-02-06', planned: 0, done: 0 }, projects: [], ...some,
+    now, timeZone: cairo, running: null, postponed: [], lastWeek: { weekStart: '2027-02-06', planned: 0, done: 0 }, projects: [],
+    money: { salaryMissing: false, limit: null }, ...some,
   });
 const idleDays = (activity: Partial<ProjectActivity>) => attention({ projects: [project('P', activity)] }).map((item) => item.type === 'idle' && item.days);
 

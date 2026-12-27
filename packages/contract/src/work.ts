@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { zAreaColor, zId, zInstant, zLocalDate, zNote, zTitle, zUrl } from './common.js';
+import { zAreaColor, zId, zInstant, zLocalDate, zNote, zTime, zTitle, zUrl } from './common.js';
 import { zLabel, zLabelIds } from './labels.js';
 
 /* ---------- Areas of life ---------- */
@@ -113,6 +113,8 @@ export const zTask = z.object({
   hasNote: z.boolean(),
   project: zProjectRef,
   plannedDate: zLocalDate.nullable(),
+  /** What has one is an appointment. It stays when the day changes. */
+  plannedTime: z.string().nullable(),
   plannedMinutes: z.number().int().nullable(),
   position: z.number().int(),
   priority: zPriority,
@@ -154,6 +156,7 @@ const taskFields = {
   note: zNote.nullable(),
   url: zUrl.nullable(),
   plannedDate: zLocalDate.nullable(),
+  plannedTime: zTime.nullable(),
   plannedMinutes: z.number().int().min(1).max(1440).nullable(),
   priority: zPriority,
 };
@@ -161,7 +164,7 @@ const taskFields = {
 /** `projectId` defaults to the inbox project. */
 export const zCreateTask = z
   .object(taskFields)
-  .partial({ projectId: true, note: true, url: true, plannedDate: true, plannedMinutes: true, priority: true });
+  .partial({ projectId: true, note: true, url: true, plannedDate: true, plannedTime: true, plannedMinutes: true, priority: true });
 export const zUpdateTask = z
   .object({
     ...taskFields,
@@ -197,6 +200,9 @@ export const zMoveTasks = z.object({
   /** Takes back a move made by mistake: going back is not a postponement, so none is written. */
   undo: z.boolean().optional(),
 });
+
+/** The copy is a new open task on that day. */
+export const zCopyTask = z.object({ toDate: zLocalDate });
 
 /** The order for one day, first to last: open tasks that are all planned for the same day. */
 export const zOrderTasks = z.object({ taskIds: z.array(zId).min(1).max(200) });

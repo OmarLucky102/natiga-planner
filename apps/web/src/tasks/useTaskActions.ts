@@ -3,6 +3,7 @@ import { notifyManager } from '@tanstack/react-query';
 import { useText } from '@/i18n';
 import type { ApiFailure } from '@/lib/api';
 import { useAction } from '@/lib/data';
+import { play } from '@/lib/sounds';
 import { errorText } from '@/ui/errorText';
 import { useToast } from '@/ui/Toasts';
 import { asShown, guess } from './guesses';
@@ -77,7 +78,11 @@ export function useTaskActions() {
   const one = (task: Task): OneTask => ({ params: { id: task.id } });
   const start = (task: Task) => worked(starting.mutateAsync(one(task)));
   const stop = (task: Task) => worked(stopping.mutateAsync(one(task)));
-  const complete = (task: Task) => worked(finishing.mutateAsync(one(task)));
+  const complete = (task: Task) => {
+    // With the check mark, which does not wait for the server either.
+    play('done');
+    return worked(finishing.mutateAsync(one(task)));
+  };
   const reopen = (task: Task) => worked(reopening.mutateAsync(one(task)));
   const remove = (task: Task) => worked(removing.mutateAsync(one(task)));
 

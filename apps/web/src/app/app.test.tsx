@@ -15,7 +15,7 @@ vi.mock('@/features/year/YearPage', () => ({ default: () => { throw new Error('b
 const today = (parts: Partial<Today> = {}): Today => ({
   date: '2027-01-05',
   summary: { date: '2027-01-05', state: 'open', trackedSeconds: 0, doneCount: 0, plannedCount: 0 },
-  running: null, tasks: [], overdue: [], attention: [],
+  running: null, tasks: [], overdue: [], attention: [], suggestions: [],
   ...parts,
 });
 const status = (registrationOpen: boolean) => ({ registrationOpen, setupCodeRequired: false });

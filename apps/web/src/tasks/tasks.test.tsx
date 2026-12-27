@@ -3,7 +3,7 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useParams } from 'react-router';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { aTask, anId, aUser, fakeApi, refuse, renderScreen } from '@/app/testing';
+import { anId, aTask, aUser, fakeApi, hear, refuse, renderScreen } from '@/app/testing';
 import { useApi } from '@/lib/data';
 import { AddTaskLine } from './AddTaskLine';
 import { DayLoad } from './DayLoad';
@@ -33,6 +33,19 @@ const openMenu = async () => userEvent.click(await screen.findByRole('button', {
 const choose = async (name: string) => userEvent.click(await screen.findByRole('menuitem', { name }));
 
 describe('finishing a task', () => {
+  it('is heard at once, and reopening it is not', async () => {
+    const heard = hear();
+    const done = aTask({ status: 'done', completedAt: NOW.toISOString() });
+    const server = fakeApi({ listTasks: [aTask()], completeTask: () => { server.answers.listTasks = [done]; return done; }, reopenTask: aTask() });
+    renderScreen(<Tasks />);
+    await userEvent.click(await check());
+    expect(heard).toEqual(['done']);
+    await screen.findByRole('button', { name: 'تراجع' });
+    await userEvent.click(await check());
+    await waitFor(() => expect(server.calls('reopenTask')).toHaveLength(1));
+    expect(heard).toEqual(['done']);
+  });
+
   it('shows at once, offers an undo, and the undo reopens it', async () => {
     const task = aTask();
     const done = aTask({ status: 'done', completedAt: NOW.toISOString() });
