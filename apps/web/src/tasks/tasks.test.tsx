@@ -390,7 +390,8 @@ describe('a task row', () => {
   });
 
   it('shows time only when there is some', async () => {
-    expect(await details({}, { showProject: false })).toBe('ادفع فاتورة النتابدأ');
+    // Only the title, the priority, the way to add a label, and the main button.
+    expect(await details({}, { showProject: false })).toBe('ادفع فاتورة النتعاديةعلامةابدأ');
   });
   it('compares worked time with the estimate', async () => {
     expect(await details({ status: 'started', trackedSeconds: 2400, plannedMinutes: 90 })).toContain('40 د من 1 س 30 د');

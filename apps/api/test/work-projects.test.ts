@@ -38,7 +38,7 @@ describe('adding', () => {
     const { client } = server;
     expect(await add()).toEqual({
       id: expect.any(String), name: 'Site', kind: 'project', isInbox: false, color: 'slate', area: { id: expect.any(String), name: 'Personal', color: 'slate' },
-      status: 'active', note: null, url: null, startDate: null, dueDate: null, completedAt: null, createdAt: new Date(NOW).toISOString(),
+      status: 'active', labels: [], note: null, url: null, startDate: null, dueDate: null, completedAt: null, createdAt: new Date(NOW).toISOString(),
       totalTasks: 0, doneTasks: 0, trackedSeconds: 0, lastActivityDate: null,
     });
     const [personal] = await client.ok('listAreas');

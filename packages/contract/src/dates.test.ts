@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addDays, dateRange, dayLevel, dayOfYear, daysBetween, daysInYear, dayStart, localDate, localTime, startOfWeek, todayIn, weekday, zonedInstant,
+  addDays, dateRange, dayLevel, dayOfYear, daysBetween, daysInYear, dayStart, localDate, localTime, nextRepeat, payMonth, repeatsOn, startOfWeek, todayIn, weekday, zonedInstant,
 } from './dates.js';
 
 describe('dates', () => {
@@ -49,6 +49,36 @@ describe('dates', () => {
         expect(localDate(start, zone), `${zone} ${date}`).toBe(date);
         expect(localDate(start - 1, zone), `${zone} before ${date}`).toBe(addDays(date, -1));
         expect(localTime(zonedInstant(date, '13:45', zone), zone)).toBe('13:45');
+      }
+    }
+  });
+  it('repeats on chosen weekdays, or on a day of the month that a shorter month has on its last day', () => {
+    const weekdays = { every: 'week' as const, weekdays: [0, 4] };
+    expect(nextRepeat(weekdays, '2027-01-01')).toBe('2027-01-03');
+    expect(nextRepeat(weekdays, '2027-01-03')).toBe('2027-01-07');
+    const last = { every: 'month' as const, day: 31 };
+    expect(nextRepeat(last, '2027-01-31')).toBe('2027-02-28');
+    expect(nextRepeat(last, '2028-01-31')).toBe('2028-02-29');
+    expect(nextRepeat(last, '2027-02-28')).toBe('2027-03-31');
+    expect(repeatsOn({ every: 'month', day: 30 }, '2027-01-31')).toBe(false);
+  });
+  it('counts a money month from payday to the day before the next', () => {
+    expect(payMonth(26, '2027-01-25')).toEqual({ start: '2026-12-26', end: '2027-01-25' });
+    expect(payMonth(26, '2027-01-26')).toEqual({ start: '2027-01-26', end: '2027-02-25' });
+    expect(payMonth(1, '2027-02-14')).toEqual({ start: '2027-02-01', end: '2027-02-28' });
+    // The last day of a month that is too short.
+    expect(payMonth(31, '2027-02-27')).toEqual({ start: '2027-01-31', end: '2027-02-27' });
+    expect(payMonth(31, '2027-02-28')).toEqual({ start: '2027-02-28', end: '2027-03-30' });
+    expect(payMonth(30, '2028-02-29')).toEqual({ start: '2028-02-29', end: '2028-03-29' });
+  });
+  it('puts every day in exactly one money month, for every payday', () => {
+    for (let payDay = 1; payDay <= 31; payDay++) {
+      let month = payMonth(payDay, '2027-01-15');
+      for (let i = 0; i < 26; i++) {
+        for (const date of [month.start, addDays(month.start, 14), month.end]) expect(payMonth(payDay, date), `${payDay}: ${date}`).toEqual(month);
+        const next = payMonth(payDay, addDays(month.end, 1));
+        expect(next.start).toBe(addDays(month.end, 1));
+        month = next;
       }
     }
   });
