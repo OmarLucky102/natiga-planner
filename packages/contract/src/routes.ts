@@ -2,8 +2,10 @@ import { z } from 'zod';
 import { zAuthStatus, zChangePassword, zLogin, zRegister, zUpdateMe, zUser } from './account.js';
 import { zDateParams, zDay, zToday, zWeek, zYear, zYearParams, zYearQuery } from './calendar.js';
 import { zIdParams } from './common.js';
+import { zBrain, zCreateIdea, zIdea, zIdeaQuery, zIdeas, zUpdateIdea } from './ideas.js';
 import { zLabel, zSaveLabel } from './labels.js';
 import { zMoney, zMoneyEntry, zSaveMoneyCategory, zSaveMoneyEntry } from './money.js';
+import { zDevice, zDeviceEndpoint, zNoticeSettings, zSaveNoticeSettings } from './notices.js';
 import { zFound, zSearchQuery } from './search.js';
 import { zCreateGoal, zSaveDayPage, zSaveSheet, zUpdateGoal, zWeekGoal, zWeekSheet } from './sheet.js';
 import {
@@ -74,7 +76,14 @@ export const routes = {
   updateEntry: { method: 'PATCH', path: '/entries/:id', summary: 'Correct a session', status: 200, params: zIdParams, body: zUpdateEntry, response: zTimeEntry },
   deleteEntry: { method: 'DELETE', path: '/entries/:id', summary: 'Delete a session', status: 204, params: zIdParams },
 
-  search: { method: 'GET', path: '/search', summary: 'Tasks, projects and courses that have all the words in their name or note', status: 200, query: zSearchQuery, response: zFound },
+  search: { method: 'GET', path: '/search', summary: 'Tasks, projects, courses and ideas that have all the words', status: 200, query: zSearchQuery, response: zFound },
+
+  listIdeas: { method: 'GET', path: '/ideas', summary: 'Ideas with their links, the newest first', status: 200, query: zIdeaQuery, response: zIdeas },
+  createIdea: { method: 'POST', path: '/ideas', summary: 'Write down an idea today', status: 201, body: zCreateIdea, response: zIdea },
+  getIdea: { method: 'GET', path: '/ideas/:id', summary: 'One idea with its links both ways', status: 200, params: zIdParams, response: zIdea },
+  updateIdea: { method: 'PATCH', path: '/ideas/:id', summary: 'Change the text or the links of an idea', status: 200, params: zIdParams, body: zUpdateIdea, response: zIdea },
+  deleteIdea: { method: 'DELETE', path: '/ideas/:id', summary: 'Delete an idea; what it was linked to stays', status: 204, params: zIdParams },
+  brain: { method: 'GET', path: '/brain', summary: 'Everything as dots, and the links between them', status: 200, response: zBrain },
 
   today: { method: 'GET', path: '/today', summary: 'Everything the home screen shows', status: 200, response: zToday },
   day: { method: 'GET', path: '/days/:date', summary: 'What happened on one day, grouped by project', status: 200, params: zDateParams, response: zDay },
@@ -88,6 +97,13 @@ export const routes = {
   repeatWeekGoals: { method: 'POST', path: '/weeks/:date/goals/repeat', summary: 'Take over the goals of the week before', status: 204, params: zDateParams },
   updateWeekGoal: { method: 'PATCH', path: '/goals/:id', summary: 'Mark steps of a goal, or change it', status: 200, params: zIdParams, body: zUpdateGoal, response: zWeekGoal },
   deleteWeekGoal: { method: 'DELETE', path: '/goals/:id', summary: 'Delete a goal', status: 204, params: zIdParams },
+
+  noticeSettings: { method: 'GET', path: '/notices/settings', summary: 'What to notify about', status: 200, response: zNoticeSettings },
+  saveNoticeSettings: { method: 'PATCH', path: '/notices/settings', summary: 'Choose what to notify about, and when the morning is', status: 200, body: zSaveNoticeSettings, response: zNoticeSettings },
+  saveDevice: { method: 'POST', path: '/notices/devices', summary: 'Send notices to this browser for as long as it is signed in', status: 204, body: zDevice },
+  removeDevice: { method: 'POST', path: '/notices/devices/remove', summary: 'Stop sending notices to a browser', status: 204, body: zDeviceEndpoint },
+  testNotice: { method: 'POST', path: '/notices/test', summary: 'Send a notice to one browser now', status: 204, body: zDeviceEndpoint },
+  runNotices: { method: 'POST', path: '/notices/run', summary: 'Send what is due. Called by the scheduler, with `Authorization: Bearer <CRON_SECRET>`', public: true, status: 200, response: z.object({ sent: z.number().int() }) },
 
   money: { method: 'GET', path: '/money/months/:date', summary: 'The money month, from payday to payday, that contains a date', status: 200, params: zDateParams, response: zMoney },
   createMoneyEntry: { method: 'POST', path: '/money/entries', summary: 'Write down salary, income, spending, saving or investing', status: 201, body: zSaveMoneyEntry, response: zMoneyEntry },

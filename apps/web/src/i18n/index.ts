@@ -4,7 +4,7 @@ import { initReactI18next, useTranslation } from 'react-i18next';
 import { ar } from './ar';
 import { en } from './en';
 
-export const NAMESPACES = ['common', 'account', 'today', 'week', 'year', 'projects', 'task', 'money', 'labels', 'search', 'sheet'] as const;
+export const NAMESPACES = ['common', 'account', 'today', 'week', 'year', 'projects', 'task', 'money', 'labels', 'search', 'sheet', 'brain'] as const;
 
 export function currentLocale(): Locale {
   return document.documentElement.lang === 'en' ? 'en' : 'ar';

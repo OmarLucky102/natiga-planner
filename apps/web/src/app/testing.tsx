@@ -33,6 +33,8 @@ afterEach(() => {
   expect(unanswered.splice(0), 'requests without an answer in fakeApi').toEqual([]);
 });
 
+const someNotices = { appointments: true, morning: true, timer: true, reminders: true, morningTime: '08:00', publicKey: 'BA', checkedAt: null };
+
 type Answer<K extends RouteName> = ResponseOf<K> | ApiFailure | Promise<ResponseOf<K> | ApiFailure>;
 type Answers = { [K in RouteName]?: Answer<K> | ((request: RequestOf<K>) => Answer<K>) };
 interface Call { name: RouteName; params: Record<string, string>; query: Record<string, string>; body: unknown }
@@ -46,7 +48,7 @@ export const refuse = (code: ApiFailure['code'], fields?: Record<string, string>
  */
 export function fakeApi(answers: Answers) {
   const made: Call[] = [];
-  const known: Answers = { me: aUser(), ...answers };
+  const known: Answers = { me: aUser(), listIdeas: { ideas: [], more: false }, noticeSettings: someNotices, ...answers };
 
   vi.stubGlobal('fetch', async (address: string, init: RequestInit) => {
     const url = new URL(address, 'http://test');

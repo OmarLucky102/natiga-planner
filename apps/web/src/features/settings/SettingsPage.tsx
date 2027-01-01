@@ -9,6 +9,7 @@ import { PageTitle } from '@/ui/PageTitle';
 import { Sheet, SheetPart } from '@/ui/Sheet';
 import { Areas } from './Areas';
 import { DetailsForm } from './DetailsForm';
+import { Notices } from './Notices';
 import { Labels } from './Labels';
 import { PasswordForm } from './PasswordForm';
 
@@ -20,6 +21,7 @@ export default function SettingsPage() {
       <Sheet>
         <SheetPart title={t('settings.you')}><DetailsForm /></SheetPart>
         <SheetPart title={t('settings.look')}><Theme /><Sounds /></SheetPart>
+        <Notices />
         <Areas />
         <Labels />
         <SheetPart title={t('settings.passwordTitle')}><PasswordForm /></SheetPart>

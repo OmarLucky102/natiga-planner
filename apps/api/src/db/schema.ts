@@ -54,7 +54,7 @@ export const authSessions = sqliteTable(
     expiresAt: instant('expires_at').notNull(),
     createdAt: createdAt(),
   },
-  (t) => [index('auth_sessions_user').on(t.userId)],
+  (t) => [unique('auth_sessions_owner').on(t.userId, t.id), index('auth_sessions_user').on(t.userId)],
 );
 
 /** Sign-in attempts per client in fixed windows; lives in the database because server memory is not shared. */
@@ -369,4 +369,95 @@ export const dayPages = sqliteTable(
     check('day_pages_water', sql.raw('water between 0 and 8')),
     check('day_pages_date', isDate('date')),
   ],
+);
+
+/** Something the person thought of. Its first line is its name. */
+export const ideas = sqliteTable(
+  'ideas',
+  {
+    id: id(),
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    text: text('text').notNull(),
+    /** The day it was written, where the person was then. */
+    date: text('date').notNull(),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [
+    unique('ideas_owner').on(t.userId, t.id),
+    index('ideas_by_date').on(t.userId, t.date),
+    index('ideas_by_created').on(t.userId, t.createdAt),
+    check('ideas_date', isDate('date')),
+  ],
+);
+
+/** What an idea is about: exactly one of a task, a project or another idea. Read from both ends. */
+export const ideaLinks = sqliteTable(
+  'idea_links',
+  {
+    id: id(),
+    userId: text('user_id').notNull(),
+    ideaId: text('idea_id').notNull(),
+    taskId: text('task_id'),
+    projectId: text('project_id'),
+    toIdeaId: text('to_idea_id'),
+  },
+  (t) => [
+    foreignKey({ name: 'idea_links_idea', columns: [t.userId, t.ideaId], foreignColumns: [ideas.userId, ideas.id] }).onDelete('cascade'),
+    foreignKey({ name: 'idea_links_task', columns: [t.userId, t.taskId], foreignColumns: [tasks.userId, tasks.id] }).onDelete('cascade'),
+    foreignKey({ name: 'idea_links_project', columns: [t.userId, t.projectId], foreignColumns: [projects.userId, projects.id] }).onDelete('cascade'),
+    foreignKey({ name: 'idea_links_to_idea', columns: [t.userId, t.toIdeaId], foreignColumns: [ideas.userId, ideas.id] }).onDelete('cascade'),
+    unique('idea_links_task_once').on(t.userId, t.ideaId, t.taskId),
+    unique('idea_links_project_once').on(t.userId, t.ideaId, t.projectId),
+    unique('idea_links_idea_once').on(t.userId, t.ideaId, t.toIdeaId),
+    index('idea_links_by_task').on(t.userId, t.taskId),
+    index('idea_links_by_project').on(t.userId, t.projectId),
+    index('idea_links_by_to_idea').on(t.userId, t.toIdeaId),
+    check('idea_links_one_target', sql.raw('(task_id is not null) + (project_id is not null) + (to_idea_id is not null) = 1')),
+    check('idea_links_not_itself', sql.raw('to_idea_id is null or to_idea_id <> idea_id')),
+  ],
+);
+
+/** What to notify about. Without a row everything is on, in the morning at eight. */
+export const noticeSettings = sqliteTable(
+  'notice_settings',
+  {
+    userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),
+    appointments: integer('appointments', { mode: 'boolean' }).notNull().default(true),
+    morning: integer('morning', { mode: 'boolean' }).notNull().default(true),
+    timer: integer('timer', { mode: 'boolean' }).notNull().default(true),
+    reminders: integer('reminders', { mode: 'boolean' }).notNull().default(true),
+    morningTime: text('morning_time').notNull().default('08:00'),
+    /** When the scheduler last looked for something to tell. */
+    checkedAt: instant('checked_at'),
+  },
+  () => [check('notice_settings_morning_time', sql.raw(`morning_time glob '[0-2][0-9]:[0-5][0-9]'`))],
+);
+
+/** A browser that gets notices. It belongs to a sign-in, so signing out, or a new password, also ends its notices. */
+export const noticeDevices = sqliteTable(
+  'notice_devices',
+  {
+    endpoint: text('endpoint').primaryKey(),
+    userId: text('user_id').notNull(),
+    sessionId: text('session_id').notNull(),
+    p256dh: text('p256dh').notNull(),
+    auth: text('auth').notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    foreignKey({ name: 'notice_devices_session', columns: [t.userId, t.sessionId], foreignColumns: [authSessions.userId, authSessions.id] }).onDelete('cascade'),
+    index('notice_devices_by_session').on(t.userId, t.sessionId),
+  ],
+);
+
+/** What was told already, by a key that names it, so that nothing is told twice. */
+export const sentNotices = sqliteTable(
+  'sent_notices',
+  {
+    userId: text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' }),
+    key: text('key').notNull(),
+    sentAt: instant('sent_at').notNull(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.key] })],
 );

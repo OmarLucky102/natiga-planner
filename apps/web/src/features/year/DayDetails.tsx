@@ -9,6 +9,7 @@ import { durationText } from '@/ui/durationText';
 import { EmptyNote } from '@/ui/EmptyNote';
 import { ErrorNote } from '@/ui/ErrorNote';
 import { Placeholder } from '@/ui/Placeholder';
+import { DayIdeas } from '@/features/brain/DayIdeas';
 import { DayGroup } from './DayGroup';
 import { Untouched } from './Untouched';
 import { passes, type YearFilter } from './useYearAddress';
@@ -30,6 +31,7 @@ export function DayDetails({ date, filter, onShowAll }: DayDetailsProps) {
       {query.data && (
         <div inert={stale} className={clsx('divide-y divide-dashed divide-line transition-opacity', stale && 'opacity-50')}>
           <Parts day={query.data} filter={filter} onShowAll={onShowAll} />
+          <DayIdeas day={query.data} />
         </div>
       )}
       {!query.data && !query.error && <Placeholder />}

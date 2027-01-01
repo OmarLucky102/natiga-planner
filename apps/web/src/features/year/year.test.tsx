@@ -27,7 +27,7 @@ function aYear(year = 2027, days: Record<string, Partial<DaySummary>> = {}, tota
   };
 }
 const aDay = (date: string, parts: Partial<Day> = {}): Day => ({
-  date, state: 'rest', trackedSeconds: 0, doneCount: 0, plannedCount: 0, groups: [], untouched: [], ...parts,
+  date, state: 'rest', trackedSeconds: 0, doneCount: 0, plannedCount: 0, groups: [], untouched: [], note: null, ...parts,
 });
 
 const course = { id: anId(801), name: 'كورس React', kind: 'course', isInbox: false, color: 'violet' } as const;

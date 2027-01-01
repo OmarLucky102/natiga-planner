@@ -17,6 +17,13 @@
       "entrypoint": "src/main.ts"
     }
   },
+  "schedules": {
+    "notices": {
+      "schedule": "*/15 * * * *",
+      "path": "/api/notices/run",
+      "requestMethod": "POST"
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",

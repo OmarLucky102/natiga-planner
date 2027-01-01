@@ -1,8 +1,9 @@
-import { type Found, MAX_FOUND_TASKS, type User } from '@life/contract';
+import { type Found, MAX_FOUND_IDEAS, MAX_FOUND_TASKS, type User } from '@life/contract';
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, desc, eq, inArray, type SQL, type SQLWrapper, sql } from 'drizzle-orm';
 import { Database } from '../core/database.js';
-import { projects, tasks } from '../db/schema.js';
+import { ideas, projects, tasks } from '../db/schema.js';
+import { readIdeas } from '../ideas/idea.reader.js';
 import { readProjects } from './project.reader.js';
 import { excerptOf, plainSql, wordsOf } from './search-text.js';
 import { readTasks } from './task.reader.js';
@@ -22,11 +23,12 @@ export class Search {
   async find(user: User, typed: string): Promise<Found> {
     const { db } = this.database;
     const words = wordsOf(typed);
-    if (words.length === 0) return { projects: [], tasks: [], more: false };
+    if (words.length === 0) return { projects: [], tasks: [], ideas: [], more: false };
 
     // A line between the two, so that no word is found half in the title and half in the note.
-    const [foundProjects, matches] = await Promise.all([
+    const [foundProjects, foundIdeas, matches] = await Promise.all([
       readProjects(db, user, hasAll(words, sql`${projects.name} || char(10) || coalesce(${projects.note}, '')`)),
+      readIdeas(db, user.id, hasAll(words, ideas.text), MAX_FOUND_IDEAS),
       db
         .select({ id: tasks.id, title: tasks.title, note: tasks.note })
         .from(tasks)
@@ -52,6 +54,7 @@ export class Search {
         const task = byId.get(id);
         return task ? [{ task, excerpt: excerptOf(words, title, note) }] : [];
       }),
+      ideas: foundIdeas,
       more: matches.length > MAX_FOUND_TASKS,
     };
   }

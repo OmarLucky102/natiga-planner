@@ -150,6 +150,7 @@ export default {
     NOT_A_COURSE: 'Only courses have lessons.',
     ENTRY_OVERLAP: 'This time overlaps another session. Change the start or the end.',
     ENTRY_IN_FUTURE: 'This time has not come yet. Choose a time in the past.',
+    NOTICE_NOT_SENT: 'The notification was not sent. Try again, and if that does not help, turn notifications off on this device and on again.',
     INTERNAL: 'Something went wrong on the server. Try again in a little while.',
     OFFLINE: 'Could not reach the server. Check your connection and try again.',
   },

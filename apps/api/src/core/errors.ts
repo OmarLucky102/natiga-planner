@@ -20,6 +20,7 @@ const STATUS: Record<ErrorCode, number> = {
   NOT_A_COURSE: 409,
   ENTRY_OVERLAP: 409,
   ENTRY_IN_FUTURE: 422,
+  NOTICE_NOT_SENT: 502,
   RATE_LIMITED: 429,
   INTERNAL: 500,
 };

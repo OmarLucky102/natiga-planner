@@ -2,6 +2,7 @@ import { zId } from '@life/contract';
 import { Link, useNavigate, useParams } from 'react-router';
 import { NotFoundPage } from '@/app/NotFoundPage';
 import { useToday } from '@/app/session';
+import { IdeasPart } from '@/features/brain/IdeaList';
 import { useFocusOnTask } from '@/features/today/useFocusOnTask';
 import { YearGrid } from '@/features/year/YearGrid';
 import { useText } from '@/i18n';
@@ -56,6 +57,7 @@ function ProjectScreen({ id }: { id: string }) {
           <OpenTasks project={project} tasks={open.data}>
             {open.error && <ErrorNote failure={open.error} onRetry={() => void open.refetch()} busy={open.isFetching} />}
           </OpenTasks>
+          <IdeasPart about={{ kind: 'project', id: project.id, name: project.name }} />
           {project.doneTasks > 0 && <FinishedTasks project={project} />}
         </Sheet>
       </div>

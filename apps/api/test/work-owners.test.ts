@@ -114,7 +114,7 @@ it('keeps the two accounts apart in lists, counts and timers', async () => {
   expect(await client.ok('listTasks', {})).toEqual([]);
   expect(await client.ok('listTasks', { query: { labelId: theirs.label } })).toEqual([]);
   expect(await client.ok('listLabels')).toEqual([]);
-  expect(await client.ok('search', { query: { q: 'secret' } })).toEqual({ projects: [], tasks: [], more: false });
+  expect(await client.ok('search', { query: { q: 'secret' } })).toEqual({ projects: [], tasks: [], ideas: [], more: false });
   const money = await client.ok('money', { params: { date: '2027-01-06' } });
   expect(money).toMatchObject({ spent: 0, left: 0, entries: [], months: [] });
   expect(money.categories.map(({ name }) => name)).not.toContain('Secret category');

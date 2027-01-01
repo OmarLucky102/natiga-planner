@@ -29,8 +29,8 @@ const complete = (task: { id: string }) => server.client.ok('completeTask', { pa
 it('finds tasks as the other lists show them', async () => {
   const task = await addTask('Call the bank', { plannedDate: '2027-01-07', priority: 'high' });
   await addTask('Something else');
-  expect(await search('bank')).toEqual({ projects: [], tasks: [{ task, excerpt: null }], more: false });
-  expect(await search('nowhere')).toEqual({ projects: [], tasks: [], more: false });
+  expect(await search('bank')).toEqual({ projects: [], tasks: [{ task, excerpt: null }], ideas: [], more: false });
+  expect(await search('nowhere')).toEqual({ projects: [], tasks: [], ideas: [], more: false });
 });
 
 it('needs every word, in any order, in the title or in the note', async () => {
@@ -89,7 +89,7 @@ it('takes as many words as fit', async () => {
 
 it('leaves out money', async () => {
   await server.client.ok('createMoneyEntry', { body: { kind: 'expense', amount: 100, date: '2027-01-06', note: 'bank fees' } });
-  expect(await search('bank')).toEqual({ projects: [], tasks: [], more: false });
+  expect(await search('bank')).toEqual({ projects: [], tasks: [], ideas: [], more: false });
 });
 
 it('lists no more than the most, and says that there are more', async () => {

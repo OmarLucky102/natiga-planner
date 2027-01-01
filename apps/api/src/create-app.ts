@@ -10,7 +10,9 @@ import { Database } from './core/database.js';
 import { ApiExceptionFilter } from './core/errors.js';
 import { HealthController } from './core/health.controller.js';
 import { ContractInterceptor } from './core/http.js';
+import { IdeasModule } from './ideas/ideas.module.js';
 import { MoneyModule } from './money/money.module.js';
+import { NoticesModule } from './notices/notices.module.js';
 import { WorkModule } from './work/work.module.js';
 
 @Global()
@@ -26,7 +28,7 @@ class AppModule {
   static with(config: Config): DynamicModule {
     return {
       module: AppModule,
-      imports: [CoreModule.with(config), AuthModule, WorkModule, CalendarModule, MoneyModule],
+      imports: [CoreModule.with(config), AuthModule, WorkModule, CalendarModule, MoneyModule, IdeasModule, NoticesModule],
       controllers: [HealthController],
       providers: [
         { provide: APP_FILTER, useClass: ApiExceptionFilter },

@@ -5,7 +5,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, between, eq, gte, inArray, isNull, lt, notInArray, or } from 'drizzle-orm';
 import { Database } from '../core/database.js';
 import { DayIndex } from '../core/time.js';
-import { projects, tasks } from '../db/schema.js';
+import { dayPages, projects, tasks } from '../db/schema.js';
 import { inDayOrder, readTasks } from '../work/task.reader.js';
 import { moneySigns } from '../money/money-signs.js';
 import { attentionItems, isMoving } from './attention.js';
@@ -84,13 +84,16 @@ export class Calendar {
   async day({ id: userId, timeZone }: User, date: LocalDate): Promise<Day> {
     const now = Date.now();
     const day = new DayIndex(date, date, timeZone);
-    const rows = await this.reader.rows(userId, day);
+    const [rows, page] = await Promise.all([
+      this.reader.rows(userId, day),
+      this.database.db.select({ note: dayPages.note }).from(dayPages).where(and(eq(dayPages.userId, userId), eq(dayPages.date, date))).get(),
+    ]);
     const taskIds = [...new Set([...rows.sessions, ...rows.finished, ...rows.plans].map((row) => row.taskId))];
     const [dayTasks, progress] = await Promise.all([
       readTasks(this.database.db, userId, inArray(tasks.id, taskIds)),
       this.reader.projectProgress(userId, taskIds),
     ]);
-    return { ...summarizeDay(day, rows, now), ...dayDetails(day, rows, dayTasks, progress, now) };
+    return { ...summarizeDay(day, rows, now), ...dayDetails(day, rows, dayTasks, progress, now), note: page?.note ?? null };
   }
 
   async week({ id: userId, timeZone, weekStart }: User, date: LocalDate): Promise<Week> {

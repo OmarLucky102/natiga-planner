@@ -1,6 +1,7 @@
 import type { Found } from '@life/contract';
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router';
+import { IdeaList } from '@/features/brain/IdeaList';
 import { InSteps } from '@/features/projects/InSteps';
 import { ProjectRow } from '@/features/projects/ProjectList';
 import { useText } from '@/i18n';
@@ -65,7 +66,7 @@ export default function SearchPage() {
   );
 }
 
-const count = ({ projects, tasks }: Found) => projects.length + tasks.length;
+const count = ({ projects, tasks, ideas }: Found) => projects.length + tasks.length + ideas.length;
 
 /** The words in the address, and the field that changes them a moment after the last key. */
 function useSearchAddress() {
@@ -97,7 +98,7 @@ function useSearchAddress() {
   return { q, text, setText, searchNow: () => write(text.trim()) };
 }
 
-function Results({ found: { projects, tasks } }: { found: Found }) {
+function Results({ found: { projects, tasks, ideas } }: { found: Found }) {
   const { t } = useText('search');
   const parts = [
     { name: 'open', found: tasks.filter(({ task }) => task.status !== 'done') },
@@ -117,6 +118,7 @@ function Results({ found: { projects, tasks } }: { found: Found }) {
           </ul>
         </SheetPart>
       )}
+      {ideas.length > 0 && <SheetPart title={t('ideas')}><IdeaList ideas={ideas} /></SheetPart>}
       {parts.map(({ name, found }) => found.length > 0 && (
         <SheetPart key={name} title={t(name)}>
           <InSteps items={found}>

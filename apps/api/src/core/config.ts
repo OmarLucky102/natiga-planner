@@ -11,7 +11,10 @@ const zEnv = z
     JWT_SECRET: z.string().min(32, 'must be at least 32 characters'),
     SETUP_CODE: z.string().optional(),
     ALLOWED_ORIGINS: z.string().default(''),
+    /** Vercel sends it with every scheduled request. Without one, nothing can start the notices. */
+    CRON_SECRET: z.string().min(16, 'must be at least 16 characters').or(z.literal('')).optional(),
     VERCEL_ENV: z.string().optional(),
+    VERCEL_PROJECT_PRODUCTION_URL: z.string().optional(),
   })
   // Anything deployed is production whatever NODE_ENV says, so a copied .env cannot switch protection off.
   .transform((e) => ({ ...e, production: e.NODE_ENV === 'production' || ['production', 'preview'].includes(e.VERCEL_ENV ?? '') }))
@@ -30,6 +33,9 @@ export interface Config {
   jwtSecret: string;
   setupCode: string | undefined;
   allowedOrigins: string[];
+  cronSecret: string | undefined;
+  /** Where the app is, told to the services that deliver notices. */
+  siteUrl: string;
 }
 
 export const CONFIG = Symbol('CONFIG');
@@ -50,6 +56,8 @@ export function loadConfig(env: Record<string, string | undefined>): Config {
     databaseAuthToken: e.DATABASE_AUTH_TOKEN || undefined,
     jwtSecret: e.JWT_SECRET,
     setupCode: e.SETUP_CODE || undefined,
+    cronSecret: e.CRON_SECRET || undefined,
+    siteUrl: `https://${e.VERCEL_PROJECT_PRODUCTION_URL || 'example.com'}`,
     allowedOrigins: e.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean),
   };
 }

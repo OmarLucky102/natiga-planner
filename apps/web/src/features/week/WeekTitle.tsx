@@ -1,5 +1,4 @@
 import { addDays, type LocalDate } from '@life/contract';
-import clsx from 'clsx';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router';
 import { useToday } from '@/app/session';
@@ -8,6 +7,7 @@ import { formatDay } from '@/lib/format';
 import { play } from '@/lib/sounds';
 import { buttonStyle } from '@/ui/Button';
 import { PageTitle } from '@/ui/PageTitle';
+import { Views } from '@/ui/Views';
 
 const turnPage = () => play('flip');
 
@@ -27,21 +27,10 @@ export function WeekTitle({ start, view }: { start: LocalDate; view: 'board' | '
 
   return (
     <PageTitle title={t('range', { from, to: name(end) })}>
-      <nav aria-label={t('views')} className="inline-flex rounded-control border border-line bg-sheet p-0.5">
-        {(['board', 'sheet'] as const).map((each) => (
-          <Link
-            key={each}
-            to={to(thisWeek ? undefined : start, each)}
-            aria-current={each === view ? 'page' : undefined}
-            className={clsx(
-              'inline-flex h-10 items-center rounded-[6px] px-3 text-sm font-medium transition-colors md:h-8',
-              each === view ? 'bg-pen/12 font-semibold text-pen' : 'text-soft hover:text-ink',
-            )}
-          >
-            {t(`view.${each}`)}
-          </Link>
-        ))}
-      </nav>
+      <Views
+        label={t('views')}
+        views={(['board', 'sheet'] as const).map((each) => ({ name: t(`view.${each}`), to: to(thisWeek ? undefined : start, each), current: each === view }))}
+      />
       <nav aria-label={t('move')} className="flex gap-2">
         <Link to={to(addDays(start, -7))} onClick={turnPage} aria-label={t('previous')} title={t('previous')} className={buttonStyle('quiet', 'sm')}>
           <ChevronLeft aria-hidden className="size-4 rtl:-scale-x-100" />

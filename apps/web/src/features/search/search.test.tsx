@@ -5,7 +5,7 @@ import { expect, it } from 'vitest';
 import { aTask, anId, fakeApi, refuse, renderApp, renderScreen } from '@/app/testing';
 import SearchPage from './SearchPage';
 
-const nothing: Found = { projects: [], tasks: [], more: false };
+const nothing: Found = { projects: [], tasks: [], ideas: [], more: false };
 const project: Project = {
   id: anId(901), name: 'موقع البنك', kind: 'project', isInbox: false, color: 'blue', area: { id: anId(800), name: 'شغل', color: 'blue' },
   status: 'active', note: null, url: null, startDate: null, dueDate: null, completedAt: null, createdAt: '2027-01-01T00:00:00Z',
@@ -33,7 +33,7 @@ it('does not wait after Enter', async () => {
   open();
   await userEvent.type(await field(), 'بنك{Enter}');
   expect(server.calls('search')).toHaveLength(1);
-  expect(await screen.findByText(/مفيش مهمة ولا مشروع فيه/)).toHaveTextContent('بنك');
+  expect(await screen.findByText(/مفيش مهمة ولا فكرة ولا مشروع فيه/)).toHaveTextContent('بنك');
 });
 
 it('shows projects, open and finished tasks apart, and where in the note a word was', async () => {
@@ -43,6 +43,7 @@ it('shows projects, open and finished tasks apart, and where in the note a word 
     search: {
       projects: [{ project, excerpt: null }],
       tasks: [{ task: bank, excerpt: null }, { task: noted, excerpt: '… رقم البنك الجديد' }, { task: done, excerpt: null }],
+      ideas: [],
       more: false,
     },
   });

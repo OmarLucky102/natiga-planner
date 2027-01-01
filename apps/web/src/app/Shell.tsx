@@ -1,8 +1,9 @@
 import clsx from 'clsx';
 import { CalendarCheck, CalendarRange, Folder, Grid3x3, Search, Settings, Wallet } from 'lucide-react';
 import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, ScrollRestoration, useMatches } from 'react-router';
+import { NavLink, Outlet, ScrollRestoration, useMatches, useNavigate } from 'react-router';
 import { useText } from '@/i18n';
+import { followNotices, keepDevice } from '@/lib/notices';
 import { prepareSounds } from '@/lib/sounds';
 import { RunningNow } from './RunningNow';
 import { Logo } from '@/ui/Logo';
@@ -27,6 +28,9 @@ export function Shell() {
   const main = useRef<HTMLElement>(null);
   useFocusOnNewScreen(main);
   useEffect(prepareSounds, []);
+  const navigate = useNavigate();
+  useEffect(() => { void keepDevice(); }, []);
+  useEffect(() => followNotices((path) => void navigate(path)), [navigate]);
 
   return (
     <>

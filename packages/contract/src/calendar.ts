@@ -71,6 +71,8 @@ export const zDay = zDaySummary.extend({
    * now: the same day, another day, or null for off the calendar.
    */
   untouched: z.array(zTask),
+  /** What was written about the day on the paper of its week. */
+  note: z.string().nullable(),
 });
 export type Day = z.infer<typeof zDay>;
 

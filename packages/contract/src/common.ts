@@ -47,6 +47,7 @@ export const ERROR_CODES = [
   'NOT_A_COURSE',
   'ENTRY_OVERLAP',
   'ENTRY_IN_FUTURE',
+  'NOTICE_NOT_SENT',
   'INTERNAL',
 ] as const;
 

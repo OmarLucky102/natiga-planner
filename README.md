@@ -65,6 +65,6 @@ Every relation includes `user_id`, so the database refuses to link one person's 
    `$env:DATABASE_URL='libsql://…'; $env:DATABASE_AUTH_TOKEN='…'; npm run db:migrate; Remove-Item Env:DATABASE_URL, Env:DATABASE_AUTH_TOKEN`
    The end of that line matters: with those two still set, `npm run dev` in the same window would open the online data.
 3. Import the project in Vercel. `vercel.json` already describes the two services (Vercel Services is in beta).
-4. Set `DATABASE_URL`, `DATABASE_AUTH_TOKEN`, `JWT_SECRET` (32+ random characters) and `SETUP_CODE` (12+ characters, asked for when you create your account).
+4. Set `DATABASE_URL`, `DATABASE_AUTH_TOKEN`, `JWT_SECRET` (32+ random characters) and `SETUP_CODE` (12+ characters, asked for when you create your account). For notifications also `CRON_SECRET` (16+ random characters): Vercel sends it with the schedule in `vercel.json`.
    Do not set `NODE_ENV` or `ALLOWED_ORIGINS`.
 5. Choose the function region nearest to the database.

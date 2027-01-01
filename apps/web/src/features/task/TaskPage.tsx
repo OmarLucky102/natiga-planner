@@ -2,6 +2,7 @@ import { type TaskDetail, zId } from '@life/contract';
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import { NotFoundPage } from '@/app/NotFoundPage';
+import { IdeasPart } from '@/features/brain/IdeaList';
 import { useText } from '@/i18n';
 import { useApi } from '@/lib/data';
 import { useDayName } from '@/tasks/useDayName';
@@ -36,6 +37,7 @@ function OneTask({ id }: { id: string }) {
           <>
             <StatePart task={task} />
             <DetailsPart task={task} />
+            <IdeasPart about={{ kind: 'task', id: task.id, name: task.title }} />
             <SessionsPart task={task} />
             {task.postponements.length > 0 && <Postponements task={task} />}
             <DeletePart task={task} onDeleted={() => setDeleted(true)} />

@@ -8,6 +8,8 @@ import { IconButton } from '@/ui/IconButton';
 import { PageTitle } from '@/ui/PageTitle';
 import { Placeholder } from '@/ui/Placeholder';
 import { Sheet, SheetPart } from '@/ui/Sheet';
+import { Views } from '@/ui/Views';
+import { brainPath } from '@/features/brain/dots';
 import { DayFrame } from './DayFrame';
 import { Filters } from './Filters';
 import { Totals } from './Totals';
@@ -36,6 +38,10 @@ export default function YearPage() {
   return (
     <>
       <PageTitle title={t('title', { year })}>
+        <Views
+          label={t('brain:views')}
+          views={[{ name: t('brain:view.year'), to: `/year/${year}`, current: true }, { name: t('brain:view.brain'), to: brainPath(day ? { kind: 'day', id: day } : undefined), current: false }]}
+        />
         <IconButton icon={ChevronLeft} flip label={t('previousYear', { year: year - 1 })} disabled={!isYear(year - 1)} onClick={() => openYear(year - 1)} />
         <IconButton icon={ChevronRight} flip label={t('nextYear', { year: year + 1 })} disabled={!isYear(year + 1)} onClick={() => openYear(year + 1)} />
       </PageTitle>

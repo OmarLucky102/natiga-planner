@@ -5,6 +5,8 @@ export * from './labels.js';
 export * from './work.js';
 export * from './calendar.js';
 export * from './money.js';
+export * from './ideas.js';
+export * from './notices.js';
 export * from './search.js';
 export * from './sheet.js';
 export * from './routes.js';
