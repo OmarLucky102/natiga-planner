@@ -1,7 +1,7 @@
 import { useDraggable, useDroppable } from '@dnd-kit/core';
 import type { ExpectedTask, LocalDate, Task, WeekSheet } from '@life/contract';
 import clsx from 'clsx';
-import { Repeat } from 'lucide-react';
+import { Folder, Repeat } from 'lucide-react';
 import { Children, type FormEvent, type ReactNode, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useToday } from '@/app/session';
@@ -10,9 +10,12 @@ import { useAction } from '@/lib/data';
 import { formatDay, formatTime } from '@/lib/format';
 import { CheckMark } from '@/tasks/CheckMark';
 import { DragRow } from '@/tasks/DragRow';
+import { type ProjectChoice, ProjectMenu } from '@/tasks/ProjectMenu';
 import { useDayName } from '@/tasks/useDayName';
 import { useTaskActions } from '@/tasks/useTaskActions';
 import { errorText } from '@/ui/errorText';
+import { IconButton } from '@/ui/IconButton';
+import { AreaSquare, ProjectMark } from '@/ui/ProjectMark';
 import { PaperText } from './PaperText';
 import { ScoreMark } from './ScoreMark';
 import { isGraded } from './scores';
@@ -62,10 +65,13 @@ export function DayCard({ date, page, tasks, expected, landing }: DayCardProps) 
         {score && <ScoreMark score={score} graded={isGraded(score, date, today)} />}
       </div>
       <Lines title={t('tasks')} label={t('tasksOf', { day: dayName(date) })} tasks={tasks.filter((task) => task.plannedTime === null)} date={date}>
-        {expected.map(({ id, title }) => (
+        {expected.map(({ id, title, project }) => (
           <li key={id} className="flex min-h-11 items-center gap-2 border-b border-line text-sm text-soft">
             <Repeat aria-hidden className="mx-3.5 size-4 shrink-0" />
-            <Link to={`/tasks/${id}`} dir="auto" className="min-w-0 flex-1 underline-offset-4 [overflow-wrap:anywhere] hover:underline">{title}</Link>
+            <div className="min-w-0 flex-1 py-2">
+              <Link to={`/tasks/${id}`} className="underline-offset-4 [overflow-wrap:anywhere] hover:underline"><bdi>{title}</bdi></Link>
+              <div><ProjectMark project={project} /></div>
+            </div>
             <span className="sr-only">{t('repeats')}</span>
           </li>
         ))}
@@ -133,6 +139,7 @@ function Line({ task }: { task: Task }) {
         >
           {task.title}
         </Link>
+        <div className="text-sm text-soft"><ProjectMark project={task.project} /></div>
       </div>
     </DragRow>
   );
@@ -155,6 +162,8 @@ function WriteLine({ date, timed }: { date: LocalDate; timed: boolean }) {
   const dayName = useDayName();
   const [title, setTitle] = useState('');
   const [time, setTime] = useState('');
+  /** Stays for the next lines too. Without one a task goes to the inbox project. */
+  const [project, setProject] = useState<ProjectChoice>();
   const [wrong, setWrong] = useState<string>();
   const clock = useRef<HTMLInputElement>(null);
   const field = useRef<HTMLInputElement>(null);
@@ -181,7 +190,7 @@ function WriteLine({ date, timed }: { date: LocalDate; timed: boolean }) {
     setTitle('');
     setTime('');
     field.current?.focus();
-    adding.mutate({ body: { title: written, plannedDate: date, plannedTime: timed ? time : undefined } });
+    adding.mutate({ body: { title: written, plannedDate: date, plannedTime: timed ? time : undefined, projectId: project?.id } });
   }
 
   const day = dayName(date);
@@ -203,9 +212,22 @@ function WriteLine({ date, timed }: { date: LocalDate; timed: boolean }) {
           autoComplete="off"
           className={clsx(plain, 'flex-1')}
         />
+        <ProjectMenu
+          chosen={project}
+          onPick={setProject}
+          returnFocus={field}
+          trigger={<IconButton icon={Folder} label={t('projectFor', { line: t(timed ? 'addAppointmentTo' : 'addTo', { day }) })} />}
+        />
         {/* Enter in either field sends only when there is a button to press. */}
         <button type="submit" className="sr-only" tabIndex={-1}>{t('common:add')}</button>
       </div>
+      {project && (
+        <p className="flex items-center gap-1.5 pt-1 text-sm text-soft">
+          <AreaSquare color={project.color} />
+          <span className="sr-only">{t('common:project')}: </span>
+          <bdi className="min-w-0 truncate">{project.name}</bdi>
+        </p>
+      )}
       {wrong && <p role="alert" className="pt-1 text-sm font-medium">{wrong}</p>}
     </form>
   );

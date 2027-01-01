@@ -58,7 +58,7 @@ it('puts appointments apart by their time, and adds up the days', async () => {
   open();
   const today = await card(/الثلاثاء/);
   expect(today).toHaveAttribute('aria-current', 'date');
-  const lines = (name: RegExp) => within(within(today).getByRole('list', { name })).getAllByRole('link').map((link) => link.textContent);
+  const lines = (name: RegExp) => within(within(today).getByRole('list', { name })).getAllByRole('link').filter((link) => link.getAttribute('href')?.startsWith('/tasks/')).map((link) => link.textContent);
   expect(lines(/لازم يتعمل/)).toEqual(['مذاكرة']);
   expect(lines(/مواعيد/)).toEqual(['اجتماع', 'دكتور']);
   expect(within(today).queryByText('B')).toBeNull();

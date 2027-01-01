@@ -19,6 +19,7 @@ export default {
   writeAppointment: 'Write an appointment…',
   addTo: 'Add a task: {{day}}',
   addAppointmentTo: 'Add an appointment: {{day}}',
+  projectFor: 'Choose the project. {{line}}',
   time: 'Time',
   needsTime: 'Pick the time first.',
   none: 'None',

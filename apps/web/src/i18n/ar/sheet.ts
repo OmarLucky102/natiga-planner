@@ -19,6 +19,7 @@ export default {
   writeAppointment: 'اكتب ميعاد…',
   addTo: 'ضيف مهمة: {{day}}',
   addAppointmentTo: 'ضيف ميعاد: {{day}}',
+  projectFor: 'اختار المشروع. {{line}}',
   time: 'الساعة',
   needsTime: 'اختار الساعة الأول.',
   none: 'مفيش',

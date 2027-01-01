@@ -1,22 +1,21 @@
-import { addDays, type LocalDate, type Priority, type ProjectRef, type RequestOf, type Task } from '@life/contract';
+import { addDays, type LocalDate, type Priority, type RequestOf, type Task } from '@life/contract';
 import { Calendar, Clock, Plus, X } from 'lucide-react';
 import { type FormEvent, useEffect, useId, useRef, useState } from 'react';
 import { useToday } from '@/app/session';
 import { useText } from '@/i18n';
-import { useAction, useApi } from '@/lib/data';
+import { useAction } from '@/lib/data';
 import { Button } from '@/ui/Button';
 import { durationText } from '@/ui/durationText';
 import { errorText } from '@/ui/errorText';
 import { Input } from '@/ui/Field';
 import { IconButton } from '@/ui/IconButton';
-import { Menu, MenuChoice, MenuItem } from '@/ui/Menu';
+import { Menu, MenuChoice } from '@/ui/Menu';
 import { AreaSquare } from '@/ui/ProjectMark';
 import { useToast } from '@/ui/Toasts';
 import { PickDayDialog } from './PickDayDialog';
 import { PriorityMark, PriorityMenu } from './PriorityMark';
+import { type ProjectChoice, ProjectMenu } from './ProjectMenu';
 import { useDayName } from './useDayName';
-
-type ProjectChoice = Pick<ProjectRef, 'id' | 'name' | 'color'>;
 
 type NewTask = RequestOf<'createTask'>['body'];
 
@@ -229,17 +228,11 @@ function DayChip({ day, field, onPick }: ChipProps<LocalDate | null> & { day: Lo
 
 function ProjectChip({ chosen, field, onPick }: ChipProps<ProjectChoice> & { chosen?: ProjectChoice }) {
   const { t } = useText();
-  const [opened, setOpened] = useState(false);
-  const projects = useApi('listProjects', { query: { status: 'active' } }, { enabled: opened });
   return (
-    <Menu
-      align="start"
+    <ProjectMenu
+      chosen={chosen}
+      onPick={onPick}
       returnFocus={field}
-      onOpenChange={(open) => {
-        if (!open) return;
-        setOpened(true);
-        if (projects.error) void projects.refetch();
-      }}
       trigger={
         <Button size="sm" className="max-w-52">
           {chosen ? (
@@ -251,14 +244,6 @@ function ProjectChip({ chosen, field, onPick }: ChipProps<ProjectChoice> & { cho
           ) : t('project')}
         </Button>
       }
-    >
-      {projects.data?.map((project) => (
-        <MenuChoice key={project.id} checked={project.id === chosen?.id} onSelect={() => onPick(project)}>
-          <AreaSquare color={project.color} />
-          <bdi className="truncate">{project.name}</bdi>
-        </MenuChoice>
-      ))}
-      {!projects.data && <MenuItem disabled>{projects.error ? errorText(projects.error) : t('loading')}</MenuItem>}
-    </Menu>
+    />
   );
 }
