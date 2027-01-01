@@ -8,6 +8,7 @@ import { useAmountText } from '@/features/money/amounts';
 import { StopDialog } from '@/features/task/StopDialog';
 import { useText } from '@/i18n';
 import { api, serverNow } from '@/lib/api';
+import { smoothList } from '@/lib/motion';
 import { useShownTask } from '@/tasks/guesses';
 import { useTaskActions } from '@/tasks/useTaskActions';
 import { Button, buttonStyle } from '@/ui/Button';
@@ -21,7 +22,7 @@ export function Attention({ items }: { items: AttentionItem[] }) {
   const { t } = useText('today');
   return (
     <SheetPart title={t('attention.title')}>
-      <ul aria-label={t('attention.title')} className="divide-y divide-dashed divide-line">
+      <ul ref={smoothList} aria-label={t('attention.title')} className="divide-y divide-dashed divide-line">
         {items.map((item) => (
           <li key={keyOf(item)} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-2.5 sm:px-4">
             <Item item={item} />

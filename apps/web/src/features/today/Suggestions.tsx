@@ -3,6 +3,7 @@ import { Plus } from 'lucide-react';
 import { Link } from 'react-router';
 import { useToday } from '@/app/session';
 import { useText } from '@/i18n';
+import { smoothList } from '@/lib/motion';
 import { useShownTasks } from '@/tasks/guesses';
 import { useTaskActions } from '@/tasks/useTaskActions';
 import { Button } from '@/ui/Button';
@@ -25,7 +26,7 @@ export function Suggestions({ items }: { items: Suggestion[] }) {
 
   return (
     <SheetPart title={t('suggestions.title')}>
-      <ul aria-label={t('suggestions.title')} className="divide-y divide-dashed divide-line">
+      <ul ref={smoothList} aria-label={t('suggestions.title')} className="divide-y divide-dashed divide-line">
         {left.map(({ task, reason }) => (
           <li key={task.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 py-2.5 sm:px-4">
             <div className="min-w-0 flex-1 basis-56">

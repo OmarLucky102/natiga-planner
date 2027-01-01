@@ -2,13 +2,14 @@ import type { Project } from '@life/contract';
 import { Link } from 'react-router';
 import { useText } from '@/i18n';
 import { KindChip, kindOf, LabelLink } from '@/labels/LabelChip';
+import { smoothList } from '@/lib/motion';
 import { AreaSquare } from '@/ui/ProjectMark';
 import { Progress } from './Progress';
 import { WorkFacts } from './WorkFacts';
 
 export function ProjectList({ projects, label }: { projects: Project[]; label: string }) {
   return (
-    <ul aria-label={label} className="divide-y divide-dashed divide-line">
+    <ul ref={smoothList} aria-label={label} className="divide-y divide-dashed divide-line">
       {projects.map((project) => <li key={project.id}><ProjectRow project={project} /></li>)}
     </ul>
   );

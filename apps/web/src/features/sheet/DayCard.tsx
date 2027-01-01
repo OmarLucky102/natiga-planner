@@ -8,6 +8,7 @@ import { useToday } from '@/app/session';
 import { useText } from '@/i18n';
 import { useAction } from '@/lib/data';
 import { formatDay, formatTime } from '@/lib/format';
+import { smoothList } from '@/lib/motion';
 import { CheckMark } from '@/tasks/CheckMark';
 import { DragRow } from '@/tasks/DragRow';
 import { type ProjectChoice, ProjectMenu } from '@/tasks/ProjectMenu';
@@ -113,7 +114,7 @@ function Lines({ title, label, tasks, date, timed = false, children }: LinesProp
   return (
     <div className="px-1 pt-3 sm:px-2">
       <h3 className="px-2 text-sm font-semibold text-soft">{title}</h3>
-      {!empty && <ul aria-label={label}>{tasks.map((task) => <Line key={task.id} task={task} />)}{children}</ul>}
+      {!empty && <ul ref={smoothList} aria-label={label}>{tasks.map((task) => <Line key={task.id} task={task} />)}{children}</ul>}
       {past ? empty && <p className="px-2 py-1.5 text-sm text-soft">{t('none')}</p> : <WriteLine date={date} timed={timed} />}
     </div>
   );
@@ -148,7 +149,7 @@ function Line({ task }: { task: Task }) {
 /** A copy that was just put down, until the day has it. */
 function LandedLine({ task }: { task: Task }) {
   return (
-    <li className="py-1 drop-shadow-[0_0_0.75px_var(--line-strong)] transition ease-out starting:-translate-y-2 starting:-rotate-3 starting:opacity-0">
+    <li className="py-1 drop-shadow-[0_0_0.75px_var(--line-strong)] transition ease-out starting:-translate-y-1 starting:opacity-0">
       <TornPaper task={task} />
     </li>
   );

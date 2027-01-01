@@ -2,6 +2,7 @@ import type { Idea, IdeaLink } from '@life/contract';
 import { Link } from 'react-router';
 import { useText } from '@/i18n';
 import { useApi } from '@/lib/data';
+import { smoothList } from '@/lib/motion';
 import { useDayName } from '@/tasks/useDayName';
 import { ErrorNote } from '@/ui/ErrorNote';
 import { SheetPart } from '@/ui/Sheet';
@@ -13,7 +14,7 @@ export function IdeaList({ ideas, here }: { ideas: Idea[]; here?: string }) {
   const { t } = useText('brain');
   const dayName = useDayName();
   return (
-    <ul aria-label={t('ideas')} className="divide-y divide-dashed divide-line">
+    <ul ref={smoothList} aria-label={t('ideas')} className="divide-y divide-dashed divide-line">
       {ideas.map(({ id, text, date, links }) => {
         const others = links.filter((link) => link.id !== here);
         return (

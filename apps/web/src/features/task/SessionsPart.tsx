@@ -5,6 +5,7 @@ import { useMe } from '@/app/session';
 import { useText } from '@/i18n';
 import { useAction } from '@/lib/data';
 import { formatClock } from '@/lib/format';
+import { smoothList } from '@/lib/motion';
 import { useDayName } from '@/tasks/useDayName';
 import { Button } from '@/ui/Button';
 import { ConfirmDialog } from '@/ui/ConfirmDialog';
@@ -52,7 +53,7 @@ export function SessionsPart({ task }: { task: TaskDetail }) {
       {[...days].map(([day, entries]) => (
         <div key={day} className="pt-2">
           <h3 className="px-3 text-sm text-soft sm:px-4">{dayName(day)}</h3>
-          <ul aria-label={dayName(day)} className="divide-y divide-dashed divide-line">
+          <ul ref={smoothList} aria-label={dayName(day)} className="divide-y divide-dashed divide-line">
             {entries.map((entry) => <SessionRow key={entry.id} entry={entry} day={day} onAsk={(what) => setAsking({ what, entry })} />)}
           </ul>
         </div>

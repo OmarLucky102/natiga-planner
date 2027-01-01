@@ -7,6 +7,7 @@ import { Link } from 'react-router';
 import { useToday } from '@/app/session';
 import { useText } from '@/i18n';
 import { formatDay } from '@/lib/format';
+import { smoothList } from '@/lib/motion';
 import { AddTaskLine } from '@/tasks/AddTaskLine';
 import { DayLoad } from '@/tasks/DayLoad';
 import { PriorityMark } from '@/tasks/PriorityMark';
@@ -65,7 +66,7 @@ export function DayColumn({ date, summary, tasks, takesDrop }: DayColumnProps) {
         )}
       </div>
       {tasks.length > 0 && (
-        <ul aria-label={t('tasksOf', { day: dayName(date) })} className="divide-y divide-dashed divide-line border-b border-line">
+        <ul ref={smoothList} aria-label={t('tasksOf', { day: dayName(date) })} className="divide-y divide-dashed divide-line border-b border-line">
           {tasks.map((task) => <DraggableRow key={task.id} task={task}><TaskRow task={task} /></DraggableRow>)}
         </ul>
       )}

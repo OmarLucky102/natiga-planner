@@ -29,7 +29,7 @@ export function DayDetails({ date, filter, onShowAll }: DayDetailsProps) {
     <div aria-busy={stale}>
       {query.error && <ErrorNote failure={query.error} onRetry={() => void query.refetch()} busy={query.isFetching} />}
       {query.data && (
-        <div inert={stale} className={clsx('divide-y divide-dashed divide-line transition-opacity', stale && 'opacity-50')}>
+        <div inert={stale} className={clsx('divide-y divide-dashed divide-line transition-opacity', stale && 'opacity-50 delay-150')}>
           <Parts day={query.data} filter={filter} onShowAll={onShowAll} />
           <DayIdeas day={query.data} />
         </div>

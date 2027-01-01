@@ -107,7 +107,7 @@ function Result({ sheet, over }: { sheet: WeekSheet; over: boolean }) {
         {any ? (
           <div className="mt-2 flex items-center gap-3">
             <div aria-hidden className="h-2.5 flex-1 overflow-hidden rounded-full bg-sunk">
-              <div className="h-full rounded-full bg-green transition-[width] duration-200 ease-out" style={{ width: `${percent}%` }} />
+              <div className="h-full rounded-full bg-green transition-[width] duration-400 ease-out" style={{ width: `${percent}%` }} />
             </div>
             <bdi dir="ltr" className="text-lg font-bold">{percent}%</bdi>
           </div>

@@ -1,9 +1,10 @@
 import clsx from 'clsx';
 import type { ReactNode } from 'react';
+import { smoothCards } from '@/lib/motion';
 
 /** What a screen is made of: each child is a white card on the ruled page. */
 export function Sheet({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={clsx('grid grid-cols-1 gap-3 *:min-w-0 *:overflow-clip *:rounded-card *:border *:border-line *:bg-sheet md:gap-4', className)}>{children}</div>;
+  return <div ref={smoothCards} className={clsx('grid grid-cols-1 gap-3 *:min-w-0 *:overflow-clip *:rounded-card *:border *:border-line *:bg-sheet *:animate-appear md:gap-4', className)}>{children}</div>;
 }
 
 interface SheetPartProps {

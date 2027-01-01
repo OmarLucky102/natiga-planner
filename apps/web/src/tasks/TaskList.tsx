@@ -1,4 +1,5 @@
 import type { Task } from '@life/contract';
+import { smoothList } from '@/lib/motion';
 import { TaskRow } from './TaskRow';
 
 interface TaskListProps {
@@ -12,7 +13,7 @@ interface TaskListProps {
 /** Rows separated by lines. An empty list is the screen's to explain, with `EmptyNote`. */
 export function TaskList({ tasks, label, ...row }: TaskListProps) {
   return (
-    <ul aria-label={label} className="divide-y divide-dashed divide-line">
+    <ul ref={smoothList} aria-label={label} className="divide-y divide-dashed divide-line">
       {tasks.map((task) => <li key={task.id}><TaskRow task={task} {...row} /></li>)}
     </ul>
   );

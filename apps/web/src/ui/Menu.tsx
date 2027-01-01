@@ -30,7 +30,7 @@ export function Menu({ trigger, children, align = 'end', onOpenChange, returnFoc
             event.preventDefault();
             returnFocus.current.focus();
           }}
-          className="z-50 max-h-(--radix-dropdown-menu-content-available-height) max-w-[min(20rem,calc(100vw-1rem))] min-w-44 overflow-y-auto rounded-control border border-line-strong bg-sheet py-1 shadow-menu outline-none"
+          className="z-50 origin-(--radix-dropdown-menu-content-transform-origin) animate-menu max-h-(--radix-dropdown-menu-content-available-height) max-w-[min(20rem,calc(100vw-1rem))] min-w-44 overflow-y-auto rounded-control border border-line-strong bg-sheet py-1 shadow-menu outline-none"
         >
           {children}
         </Radix.Content>

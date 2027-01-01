@@ -50,7 +50,7 @@ export function Scrap({ task }: { task: Task }) {
   return (
     // The shadows are on the outside: a clipped element cuts its own.
     <div className="cursor-grabbing drop-shadow-[0_10px_10px_rgb(10_18_45/0.35)]">
-      <div className="drop-shadow-[0_0_0.75px_var(--line-strong)] transition ease-out starting:scale-95 starting:rotate-0 ltr:rotate-3 rtl:-rotate-3">
+      <div className="drop-shadow-[0_0_0.75px_var(--line-strong)] transition ease-out starting:rotate-0 ltr:rotate-2 rtl:-rotate-2">
         <TornPaper task={task}>
           <span className="inline-flex shrink-0 items-center gap-1 text-sm leading-7 text-scrap-pen"><Copy aria-hidden className="size-3.5" />{t('drag.copy')}</span>
         </TornPaper>

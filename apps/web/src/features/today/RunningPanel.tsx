@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { useText } from '@/i18n';
 import { serverNow } from '@/lib/api';
 import { KindChip, kindOf, LabelLink } from '@/labels/LabelChip';
+import { gently } from '@/lib/motion';
 import { LiveTimer } from '@/tasks/LiveTimer';
 import { PriorityMark } from '@/tasks/PriorityMark';
 import { useTaskActions } from '@/tasks/useTaskActions';
@@ -22,7 +23,7 @@ export function RunningPanel({ task }: { task: Task }) {
   useEffect(() => {
     // Just started from a row further down, which is gone from there: show where it went.
     const justNow = runningSince !== null && serverNow() - Date.parse(runningSince) < 2000;
-    if (justNow) panel.current?.scrollIntoView({ block: 'nearest' });
+    if (justNow) panel.current?.scrollIntoView({ block: 'nearest', behavior: gently() });
   }, [task.id]);
 
   return (

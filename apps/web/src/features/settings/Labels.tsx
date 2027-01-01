@@ -5,6 +5,7 @@ import { useText } from '@/i18n';
 import { KindChip, LabelLink } from '@/labels/LabelChip';
 import { LabelDialog } from '@/labels/LabelDialog';
 import { useAction, useApi } from '@/lib/data';
+import { smoothList } from '@/lib/motion';
 import { Button } from '@/ui/Button';
 import { ConfirmDialog } from '@/ui/ConfirmDialog';
 import { ErrorNote } from '@/ui/ErrorNote';
@@ -36,7 +37,7 @@ export function Labels() {
         <p>{t('yours')}{query.data?.length === 0 && ` ${t('none')}`}</p>
       </div>
       {query.error && <ErrorNote failure={query.error} onRetry={() => void query.refetch()} busy={query.isFetching} />}
-      <ul aria-label={t('title')} className="divide-y divide-dashed divide-line border-t border-line empty:hidden">
+      <ul ref={smoothList} aria-label={t('title')} className="divide-y divide-dashed divide-line border-t border-line empty:hidden">
         {query.data?.map((label) => (
           <li key={label.id} className="flex items-center justify-between gap-2 py-1 ps-3 pe-1 sm:ps-4">
             <LabelLink label={label} />

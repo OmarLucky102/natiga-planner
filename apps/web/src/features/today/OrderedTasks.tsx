@@ -6,6 +6,7 @@ import type { Task } from '@life/contract';
 import { useState } from 'react';
 import { useText } from '@/i18n';
 import { useAction } from '@/lib/data';
+import { letRest, smoothList } from '@/lib/motion';
 import { DragRow } from '@/tasks/DragRow';
 import { TaskRow } from '@/tasks/TaskRow';
 import { errorText } from '@/ui/errorText';
@@ -42,6 +43,7 @@ export function OrderedTasks({ tasks, others, first, label }: OrderedTasksProps)
   async function drop({ active, over }: DragEndEvent) {
     const [from, to] = [ids.indexOf(String(active.id)), ids.indexOf(String(over?.id))];
     if (from < 0 || to < 0 || from === to) return;
+    letRest();
     const next = arrayMove(ids, from, to);
     setMade(next);
     await ordering.mutateAsync({ body: { taskIds: [...(first ? [first.id] : []), ...next] } }).catch(() => undefined);
@@ -65,7 +67,7 @@ export function OrderedTasks({ tasks, others, first, label }: OrderedTasksProps)
       accessibility={{ announcements, screenReaderInstructions: { draggable: t('order.how') } }}
       onDragEnd={(event) => void drop(event)}
     >
-      <ul aria-label={label} className="divide-y divide-dashed divide-line">
+      <ul ref={smoothList} aria-label={label} className="divide-y divide-dashed divide-line">
         <SortableContext items={ids} strategy={verticalListSortingStrategy}>
           {shown.map((task) => <SortableRow key={task.id} task={task} />)}
         </SortableContext>

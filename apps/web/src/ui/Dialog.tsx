@@ -2,6 +2,7 @@ import * as Radix from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import { type ReactNode, type RefObject, useRef, useState } from 'react';
 import { useText } from '@/i18n';
+import { fadeOut } from '@/lib/motion';
 import { IconButton } from './IconButton';
 
 interface DialogProps {
@@ -22,8 +23,9 @@ export function Dialog({ open, onOpenChange, title, description, children, retur
   return (
     <Radix.Root open={open} onOpenChange={onOpenChange}>
       <Radix.Portal>
-        <Radix.Overlay className="fixed inset-0 z-40 bg-ink/35 dark:bg-wall/80 transition-opacity starting:opacity-0" />
+        <Radix.Overlay ref={fadeOut} className="fixed inset-0 z-40 bg-ink/35 dark:bg-wall/80 animate-appear" />
         <Radix.Content
+          ref={fadeOut}
           {...(description ? {} : { 'aria-describedby': undefined })}
           onOpenAutoFocus={(event) => {
             // Radix would choose the first button, which is Close: a space would shut the dialog.
@@ -35,7 +37,7 @@ export function Dialog({ open, onOpenChange, title, description, children, retur
             event.preventDefault();
             (returnFocus?.current ?? opener.current)?.focus();
           }}
-          className="fixed inset-x-0 bottom-0 z-40 max-h-[88dvh] overflow-y-auto rounded-t-card border-t border-line bg-sheet px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] transition ease-out outline-none starting:translate-y-6 starting:opacity-0 sm:inset-0 sm:m-auto sm:h-fit sm:w-full sm:max-w-md sm:rounded-card sm:border sm:px-6 sm:pb-6"
+          className="fixed inset-x-0 bottom-0 z-40 max-h-[88dvh] overflow-y-auto rounded-t-card border-t border-line bg-sheet px-4 pt-3 pb-[calc(1rem+env(safe-area-inset-bottom))] outline-none animate-rise sm:inset-0 sm:m-auto sm:h-fit sm:w-full sm:max-w-md sm:rounded-card sm:border sm:px-6 sm:pb-6"
         >
           <Opener remember={opener} />
           <div className="mb-3 flex items-start justify-between gap-3">

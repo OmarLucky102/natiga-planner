@@ -4,6 +4,7 @@ import { Plus } from 'lucide-react';
 import { useState } from 'react';
 import { useText } from '@/i18n';
 import { useAction } from '@/lib/data';
+import { smoothList } from '@/lib/motion';
 import { IconButton } from '@/ui/IconButton';
 import { GoalDialog } from './GoalDialog';
 import { useSteps } from './useSteps';
@@ -27,7 +28,7 @@ export function Goals({ kind, goals, start, over }: GoalsProps) {
         <IconButton icon={Plus} label={t('addGoalTo', { kind: t(`kind.${kind}`) })} onClick={() => setOpen('new')} className="-me-2" />
       </div>
       {mine.length === 0 && <p className="pb-1 text-sm text-soft">{t(`empty.${kind}`)}</p>}
-      <ul aria-label={t(`kind.${kind}`)} className="divide-y divide-dashed divide-line empty:hidden">
+      <ul ref={smoothList} aria-label={t(`kind.${kind}`)} className="divide-y divide-dashed divide-line empty:hidden">
         {mine.map((goal) => <Goal key={goal.id} goal={goal} over={over} onEdit={() => setOpen(goal)} />)}
       </ul>
       {open && <GoalDialog start={start} kind={kind} goal={open === 'new' ? undefined : open} onClose={() => setOpen(undefined)} />}
@@ -66,7 +67,7 @@ function Goal({ goal, over, onEdit }: { goal: WeekGoal; over: boolean; onEdit: (
               aria-label={beyond ? t('over') : t('stepsOf', { title, done: step, target })}
               title={beyond ? t('over') : undefined}
               onClick={() => press(step)}
-              className="group inline-flex size-11 items-center justify-center rounded-control -outline-offset-4 active:[&>span]:scale-90 md:size-9"
+              className="group inline-flex size-11 items-center justify-center rounded-control -outline-offset-4 active:[&>span]:opacity-70 md:size-9"
             >
               <span
                 className={clsx(

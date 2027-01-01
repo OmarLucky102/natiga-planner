@@ -4,6 +4,7 @@ import { type RefObject, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useText } from '@/i18n';
 import { useAction, useApi } from '@/lib/data';
+import { smoothList } from '@/lib/motion';
 import { Button, buttonStyle } from '@/ui/Button';
 import { ConfirmDialog } from '@/ui/ConfirmDialog';
 import { Dialog, DialogActions } from '@/ui/Dialog';
@@ -55,7 +56,7 @@ export function Areas() {
       <p className="px-3 pt-1 pb-3 text-sm text-soft sm:px-4">{t('settings.areasHint')}</p>
       {query.error && <ErrorNote failure={query.error} onRetry={() => void query.refetch()} busy={query.isFetching} />}
       {!query.data && !query.error && <Placeholder lines={4} />}
-      <ul aria-label={t('settings.areas')} className="divide-y divide-dashed divide-line border-t border-line empty:hidden">
+      <ul ref={smoothList} aria-label={t('settings.areas')} className="divide-y divide-dashed divide-line border-t border-line empty:hidden">
         {shown.map((area, index) => (
           <AreaRow
             key={area.id}

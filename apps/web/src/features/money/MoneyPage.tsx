@@ -9,6 +9,7 @@ import { useMe, useToday } from '@/app/session';
 import { useText } from '@/i18n';
 import { useApi } from '@/lib/data';
 import { formatDay, formatDayLong } from '@/lib/format';
+import { smoothList } from '@/lib/motion';
 import { Button, buttonStyle } from '@/ui/Button';
 import { EmptyNote } from '@/ui/EmptyNote';
 import { ErrorNote } from '@/ui/ErrorNote';
@@ -211,7 +212,7 @@ function Entries({ money, onOpen }: { money: Money; onOpen: (start: Start) => vo
       {days.map((day) => (
         <section key={day}>
           <h3 className="px-3 pt-3 pb-1 text-sm text-soft sm:px-4">{formatDayLong(day, locale)}</h3>
-          <ul className="divide-y divide-dashed divide-line">
+          <ul ref={smoothList} className="divide-y divide-dashed divide-line">
             {money.entries.filter((entry) => entry.date === day).map((entry) => {
               const { id, kind, amount, note, categoryId } = entry;
               const kindName = `${t(`kinds.${kind}`)}${amount < 0 ? ` (${t('takenOut')})` : ''}`;

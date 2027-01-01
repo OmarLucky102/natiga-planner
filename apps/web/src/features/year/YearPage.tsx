@@ -56,7 +56,7 @@ export default function YearPage() {
           <div
             ref={grid}
             inert={query.isPlaceholderData}
-            className={clsx('px-1 py-3 transition-opacity sm:px-4', query.isPlaceholderData && 'opacity-50')}
+            className={clsx('px-1 py-3 transition-opacity sm:px-4', query.isPlaceholderData && 'opacity-50 delay-150')}
           >
             <YearGrid year={query.data} selected={day} onSelect={openDay} />
           </div>

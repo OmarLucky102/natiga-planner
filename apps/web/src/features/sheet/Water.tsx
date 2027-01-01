@@ -27,9 +27,9 @@ export function Water({ date, stored }: { date: LocalDate; stored: number }) {
             aria-label={t('waterOf', { count: drop })}
             aria-pressed={full}
             onClick={() => press(drop)}
-            className="group flex h-11 min-w-0 flex-1 items-center justify-center rounded-control -outline-offset-4 active:[&>svg]:scale-90 disabled:cursor-default disabled:opacity-50"
+            className="group flex h-11 min-w-0 flex-1 items-center justify-center rounded-control -outline-offset-4 active:[&>svg]:opacity-70 disabled:cursor-default disabled:opacity-50"
           >
-            <svg aria-hidden viewBox="0 0 20 24" className="h-6 w-5 overflow-visible stroke-[1.5] transition-transform">
+            <svg aria-hidden viewBox="0 0 20 24" className="h-6 w-5 overflow-visible stroke-[1.5] transition-opacity">
               <path
                 d="M10 1.5C13 6.5 17 10.5 17 15.2a7 7 0 0 1-14 0C3 10.5 7 6.5 10 1.5Z"
                 strokeLinejoin="round"

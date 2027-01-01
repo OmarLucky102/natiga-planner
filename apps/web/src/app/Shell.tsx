@@ -1,8 +1,9 @@
 import clsx from 'clsx';
 import { CalendarCheck, CalendarRange, Folder, Grid3x3, Search, Settings, Wallet } from 'lucide-react';
-import { useEffect, useRef } from 'react';
-import { NavLink, Outlet, ScrollRestoration, useMatches, useNavigate } from 'react-router';
+import { useEffect, useLayoutEffect, useRef } from 'react';
+import { NavLink, Outlet, ScrollRestoration, useLocation, useMatches, useNavigate } from 'react-router';
 import { useText } from '@/i18n';
+import { fadeIn } from '@/lib/motion';
 import { followNotices, keepDevice } from '@/lib/notices';
 import { prepareSounds } from '@/lib/sounds';
 import { RunningNow } from './RunningNow';
@@ -27,6 +28,7 @@ export function Shell() {
   const { t } = useText();
   const main = useRef<HTMLElement>(null);
   useFocusOnNewScreen(main);
+  useSoftChange(main);
   useEffect(prepareSounds, []);
   const navigate = useNavigate();
   useEffect(() => { void keepDevice(); }, []);
@@ -76,7 +78,7 @@ export function Shell() {
                   aria-label={t(`nav.${name}`)}
                   title={t(`nav.${name}`)}
                   className={({ isActive }) =>
-                    clsx('inline-flex size-11 items-center justify-center rounded-control hover:bg-sunk', isActive ? 'text-pen' : 'text-soft')
+                    clsx('inline-flex size-11 items-center justify-center rounded-control transition-colors hover:bg-sunk', isActive ? 'text-pen' : 'text-soft')
                   }
                 >
                   <Icon aria-hidden className="size-5" />
@@ -102,12 +104,26 @@ export function Shell() {
 
 const placeStyle = ({ isActive }: { isActive: boolean }) =>
   clsx(
-    'relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium -outline-offset-2 md:h-11 md:px-3 md:text-base',
+    'relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium -outline-offset-2 transition-colors md:h-11 md:px-3 md:text-base',
     // A stroke of the pen under the open one, a little curved.
+    'md:after:absolute md:after:inset-x-3 md:after:bottom-0.5 md:after:h-2 md:after:rounded-[50%] md:after:border-b-2 md:after:border-pen md:after:transition md:after:duration-300',
     isActive
-      ? 'font-bold text-pen md:after:absolute md:after:inset-x-3 md:after:bottom-0.5 md:after:h-2 md:after:rounded-[50%] md:after:border-b-2 md:after:border-pen'
-      : 'text-soft hover:text-ink md:text-ink md:hover:text-pen',
+      ? 'font-bold text-pen'
+      : 'md:after:scale-x-0 md:after:opacity-0 text-soft hover:text-ink md:text-ink md:hover:text-pen',
   );
+
+/** One screen fades into the next. Another week or year of the same screen only dims for a moment. */
+function useSoftChange(main: React.RefObject<HTMLElement | null>) {
+  const screen = useMatches().at(-1)?.id;
+  const { pathname } = useLocation();
+  const shown = useRef({ screen, pathname });
+  useLayoutEffect(() => {
+    const before = shown.current;
+    if (before.pathname === pathname) return;
+    shown.current = { screen, pathname };
+    fadeIn(main.current, before.screen === screen ? 0.6 : 0.15);
+  }, [screen, pathname, main]);
+}
 
 /**
  * Moves focus into a newly opened screen, so a keyboard or a screen reader continues there. Another week or

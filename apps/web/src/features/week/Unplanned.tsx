@@ -5,6 +5,7 @@ import { type ReactNode, useId, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { InSteps } from '@/features/projects/InSteps';
 import { useText } from '@/i18n';
+import { smoothList } from '@/lib/motion';
 import { CheckMark } from '@/tasks/CheckMark';
 import { PriorityMark } from '@/tasks/PriorityMark';
 import { PickDayDialog } from '@/tasks/PickDayDialog';
@@ -65,7 +66,7 @@ export function Unplanned({ projects, chosen, startsOpen, onChoose, tasks, days,
         {!notice && tasks.length > 0 && (
           <InSteps key={chosen?.id} items={tasks}>
             {(shown) => (
-              <ul aria-labelledby={heading} className="divide-y divide-dashed divide-line border-t border-line xl:max-h-[70dvh] xl:overflow-y-auto">
+              <ul ref={smoothList} aria-labelledby={heading} className="divide-y divide-dashed divide-line border-t border-line xl:max-h-[70dvh] xl:overflow-y-auto">
                 {shown.map((task) => <DraggableRow key={task.id} task={task}><UnplannedRow task={task} days={days} /></DraggableRow>)}
               </ul>
             )}
