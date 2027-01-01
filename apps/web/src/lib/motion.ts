@@ -1,7 +1,8 @@
 /* Softens what would otherwise jump. Without `animate`, or when the person wants less motion, everything just takes its place. */
 
-const MS = 240;
-const EASE = 'cubic-bezier(0.25, 0.75, 0.3, 1)';
+const MS = 440;
+/** Sets off gently and comes to rest slowly, like `--ease-out` in styles.css. */
+const EASE = 'cubic-bezier(0.33, 0, 0.15, 1)';
 /** Measuring more rows than this would itself be felt. */
 const MOST = 150;
 
@@ -19,7 +20,16 @@ export const gently = (): ScrollBehavior => (typeof matchMedia === 'function' &&
 let restUntil = 0;
 /** What was dragged by hand is already where it belongs: the lists do not move it there once more. */
 export function letRest(): void {
-  restUntil = performance.now() + 400;
+  restUntil = performance.now() + 500;
+}
+
+/** A screen is turning into another one, which already shows softly what is new. */
+function turning(): boolean {
+  try {
+    return document.documentElement.matches(':active-view-transition');
+  } catch {
+    return false;
+  }
 }
 
 const rowsOf = (list: HTMLElement) => [...list.children].filter((row): row is HTMLElement => row instanceof HTMLElement);
@@ -52,6 +62,7 @@ function glide(list: HTMLElement, withHeight: boolean): (() => void) | undefined
       growing = list.animate({ height: [`${from}px`, `${height}px`], overflow: ['clip', 'clip'] }, { duration: MS, easing: EASE });
     }
   });
+  if (!turning()) for (const row of withHeight ? [list] : rowsOf(list)) fadeIn(row);
   const resized = new ResizeObserver(measure);
   measure();
   moved.observe(list, { childList: true });
@@ -86,7 +97,7 @@ export function fadeOut(element: HTMLElement | null): (() => void) | undefined {
       Object.assign(picture.style, { animation: 'none', pointerEvents: 'none' });
       document.body.append(picture);
       picture.scrollTop = scrolled;
-      const gone = picture.animate({ opacity: [1, 0] }, { duration: 160, easing: EASE, fill: 'forwards' });
+      const gone = picture.animate({ opacity: [1, 0] }, { duration: 280, easing: EASE, fill: 'forwards' });
       gone.onfinish = gone.oncancel = () => picture.remove();
     });
   };

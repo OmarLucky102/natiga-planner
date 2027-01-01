@@ -43,7 +43,7 @@ export function TaskRow({ task, showProject = true, showDay = false }: TaskRowPr
   const running = shown.status === 'running';
 
   return (
-    <div className="@container flex flex-wrap items-start py-1.5 pe-1">
+    <div className="@container flex flex-wrap items-start py-1.5 ps-(--row-inset) pe-1">
       <div className="flex min-w-0 flex-1 basis-44 items-start">
         <CheckMark
           done={done}

@@ -102,12 +102,12 @@ export function WeekBoard({ start }: { start: LocalDate }) {
         <Sheet>
           {query.error && <ErrorNote failure={query.error} onRetry={() => void query.refetch()} busy={query.isFetching} />}
           <div className="min-h-11 px-3 py-2.5 text-sm text-soft">{week && <Totals week={week} over={week.end < today} />}</div>
-          <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_16rem]">
+          <div className="[--row-inset:1px] xl:grid xl:grid-cols-[minmax(0,1fr)_16rem]">
             <div
               role="group"
               aria-label={t('days')}
               aria-busy={!week && query.isFetching}
-              className="grid grid-cols-1 divide-y divide-line lg:grid-cols-7 lg:divide-x lg:divide-y-0"
+              className="grid grid-cols-1 divide-y divide-line lg:grid-cols-7 lg:grid-rows-[auto_1fr] lg:divide-x lg:divide-y-0"
             >
               {days.map((date, index) => (
                 <DayColumn

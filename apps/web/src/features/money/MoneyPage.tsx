@@ -70,7 +70,7 @@ function MonthSteps({ start }: { start: LocalDate }) {
   const month = payMonth(payDay, start);
   const before = payMonth(payDay, addDays(start, -1)).start;
   return (
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
       <p className="font-semibold">{rangeText(month)}</p>
       <nav aria-label={t('move')} className="flex gap-2">
         <Link to={`/money/${before}`} aria-label={t('previous')} title={t('previous')} className={buttonStyle('quiet', 'sm')}>

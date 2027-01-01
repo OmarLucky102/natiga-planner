@@ -62,7 +62,7 @@ export function Unplanned({ projects, chosen, startsOpen, onChoose, tasks, days,
           </Field>
         )}
         {notice}
-        {!notice && chosen && tasks.length === 0 && <EmptyNote>{t('unplanned.empty', { name: chosen.name })}</EmptyNote>}
+        {!notice && chosen && tasks.length === 0 && <div className="-mx-1"><EmptyNote>{t('unplanned.empty', { name: chosen.name })}</EmptyNote></div>}
         {!notice && tasks.length > 0 && (
           <InSteps key={chosen?.id} items={tasks}>
             {(shown) => (

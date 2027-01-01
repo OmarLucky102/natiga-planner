@@ -16,10 +16,11 @@ export function Views({ label, views }: ViewsProps) {
           to={to}
           aria-current={current ? 'page' : undefined}
           className={clsx(
-            'inline-flex h-10 items-center rounded-[6px] px-3 text-sm font-medium transition-colors md:h-8',
-            current ? 'bg-pen/12 font-semibold text-pen' : 'text-soft hover:text-ink',
+            'relative inline-flex h-10 items-center rounded-[6px] px-3 text-sm font-medium transition-colors md:h-8',
+            current ? 'font-semibold text-pen' : 'text-soft hover:text-ink',
           )}
         >
+          {current && <span aria-hidden className="absolute inset-0 rounded-[6px] bg-pen/12 [view-transition-name:view]" />}
           {name}
         </Link>
       ))}

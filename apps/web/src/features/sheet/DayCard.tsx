@@ -57,7 +57,7 @@ export function DayCard({ date, page, tasks, expected, landing }: DayCardProps) 
         isOver && !tasks.some(({ id }) => id === active?.id) && 'bg-sunk outline-2 -outline-offset-2 outline-pen outline-dashed',
       )}
     >
-      <div className={clsx('flex min-h-14 flex-wrap items-center justify-between gap-x-2 border-b border-line px-3 py-1.5 sm:px-4', isToday ? 'bg-marker' : 'bg-sunk')}>
+      <div className={clsx('flex min-h-14 flex-wrap content-center items-center sm:min-h-20 justify-between gap-x-2 border-b border-line px-3 py-1.5 sm:px-4', isToday ? 'bg-marker' : 'bg-sunk')}>
         <h2 id={heading} className="flex flex-wrap items-baseline gap-x-2">
           <span className="text-lg font-bold">{formatDay(date, locale, { weekday: 'long' })}</span>
           <span className="text-sm">{formatDay(date, locale, { day: 'numeric', month: 'numeric' })}</span>
@@ -114,7 +114,7 @@ function Lines({ title, label, tasks, date, timed = false, children }: LinesProp
   return (
     <div className="px-1 pt-3 sm:px-2">
       <h3 className="px-2 text-sm font-semibold text-soft">{title}</h3>
-      {!empty && <ul ref={smoothList} aria-label={label}>{tasks.map((task) => <Line key={task.id} task={task} />)}{children}</ul>}
+      {!empty && <ul ref={smoothList} aria-label={label} className="-ms-[3px]">{tasks.map((task) => <Line key={task.id} task={task} />)}{children}</ul>}
       {past ? empty && <p className="px-2 py-1.5 text-sm text-soft">{t('none')}</p> : <WriteLine date={date} timed={timed} />}
     </div>
   );

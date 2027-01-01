@@ -42,7 +42,7 @@ export function DayColumn({ date, summary, tasks, takesDrop }: DayColumnProps) {
       aria-labelledby={heading}
       aria-current={isToday ? 'date' : undefined}
       className={clsx(
-        'relative flex min-w-0 scroll-mt-4 flex-col transition-colors lg:min-h-96',
+        'relative flex min-w-0 scroll-mt-4 flex-col transition-colors lg:row-span-2 lg:grid lg:min-h-96 lg:grid-rows-subgrid',
         isToday && '[&>div:first-child]:bg-marker',
         takesDrop === false && 'opacity-50',
         isOver && 'bg-sunk outline-2 -outline-offset-2 outline-pen',
@@ -65,13 +65,16 @@ export function DayColumn({ date, summary, tasks, takesDrop }: DayColumnProps) {
           />
         )}
       </div>
-      {tasks.length > 0 && (
-        <ul ref={smoothList} aria-label={t('tasksOf', { day: dayName(date) })} className="divide-y divide-dashed divide-line border-b border-line">
-          {tasks.map((task) => <DraggableRow key={task.id} task={task}><TaskRow task={task} /></DraggableRow>)}
-        </ul>
-      )}
-      {expected.length > 0 && <Expected tasks={expected} label={t('expectedOn', { day: dayName(date) })} />}
-      <AddToDay date={date} />
+      {/* The heads of the seven days are equally high, so that all lists begin on one line. */}
+      <div className="min-w-0">
+        {tasks.length > 0 && (
+          <ul ref={smoothList} aria-label={t('tasksOf', { day: dayName(date) })} className="divide-y divide-dashed divide-line border-b border-line">
+            {tasks.map((task) => <DraggableRow key={task.id} task={task}><TaskRow task={task} /></DraggableRow>)}
+          </ul>
+        )}
+        {expected.length > 0 && <Expected tasks={expected} label={t('expectedOn', { day: dayName(date) })} />}
+        <AddToDay date={date} />
+      </div>
     </section>
   );
 }
@@ -123,7 +126,8 @@ function AddToDay({ date }: { date: LocalDate }) {
   // At midnight an open line stays, with what is being written in it, and adds to the new day.
   if (date < today && !open) return null;
   return (
-    <div className="p-1">
+    // The plus lies under the words above it.
+    <div className="-ms-px py-1 pe-1">
       <Button
         ref={button}
         size="sm"
@@ -138,7 +142,7 @@ function AddToDay({ date }: { date: LocalDate }) {
       {open && (
         <div
           ref={line}
-          className="-mx-1"
+          className="ms-px -me-1 animate-unfold"
           onKeyDown={(event) => {
             // The menus and the dialog of the line close themselves with the same key.
             if (event.key !== 'Escape' || !(event.target instanceof HTMLInputElement)) return;

@@ -37,7 +37,7 @@ export function Shell() {
   return (
     <>
       {/* The margin of the page, on the side where writing starts. */}
-      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 mx-auto max-w-6xl">
+      <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 mx-auto max-w-[84rem]">
         <div className="absolute inset-y-0 start-3 w-px bg-margin md:start-6" />
       </div>
       <a
@@ -51,7 +51,7 @@ export function Shell() {
         {t('nav.skip')}
       </a>
       <header className="relative">
-        <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 ps-7 pe-3 md:h-18 md:gap-6 md:ps-12 md:pe-6">
+        <div className="page-frame flex h-14 items-center gap-2 md:h-18 md:gap-6">
           <Logo />
           <nav
             aria-label={t('nav.label')}
@@ -61,8 +61,14 @@ export function Shell() {
               {PLACES.map(({ to, name, icon: Icon }) => (
                 <li key={to}>
                   <NavLink to={to} end={to === '/'} className={placeStyle}>
-                    <Icon aria-hidden className="size-5 md:hidden" />
-                    {t(`nav.${name}`)}
+                    {({ isActive }) => (
+                      <>
+                        <Icon aria-hidden className="size-5 md:hidden" />
+                        {t(`nav.${name}`)}
+                        {/* A stroke of the pen under the open one, a little curved. It slides to the next. */}
+                        {isActive && <span aria-hidden className="absolute inset-x-3 bottom-0.5 hidden h-2 rounded-[50%] border-b-2 border-pen [view-transition-name:place] md:block" />}
+                      </>
+                    )}
                   </NavLink>
                 </li>
               ))}
@@ -70,7 +76,8 @@ export function Shell() {
           </nav>
           <div className="ms-auto flex min-w-0 items-center gap-4">
             <RunningNow />
-            <div className="flex shrink-0">
+            {/* The last icon, not its button, ends where the cards end. */}
+            <div className="-me-3 flex shrink-0">
               {TOOLS.map(({ to, name, icon: Icon }) => (
                 <NavLink
                   key={to}
@@ -93,7 +100,7 @@ export function Shell() {
         ref={main}
         id="main"
         tabIndex={-1}
-        className="mx-auto max-w-6xl ps-7 pe-3 pt-3 pb-[calc(8.5rem+env(safe-area-inset-bottom))] outline-none md:ps-12 md:pe-6 md:pt-6 md:pb-16 [body:has([data-running-now])_&]:max-md:pb-[calc(12rem+env(safe-area-inset-bottom))]"
+        className="page-frame pt-3 pb-[calc(8.5rem+env(safe-area-inset-bottom))] outline-none md:pt-6 md:pb-16 [body:has([data-running-now])_&]:max-md:pb-[calc(12rem+env(safe-area-inset-bottom))]"
       >
         <Outlet />
       </main>
@@ -105,14 +112,12 @@ export function Shell() {
 const placeStyle = ({ isActive }: { isActive: boolean }) =>
   clsx(
     'relative flex h-14 flex-col items-center justify-center gap-0.5 text-xs font-medium -outline-offset-2 transition-colors md:h-11 md:px-3 md:text-base',
-    // A stroke of the pen under the open one, a little curved.
-    'md:after:absolute md:after:inset-x-3 md:after:bottom-0.5 md:after:h-2 md:after:rounded-[50%] md:after:border-b-2 md:after:border-pen md:after:transition md:after:duration-300',
     isActive
       ? 'font-bold text-pen'
-      : 'md:after:scale-x-0 md:after:opacity-0 text-soft hover:text-ink md:text-ink md:hover:text-pen',
+      : 'text-soft hover:text-ink md:text-ink md:hover:text-pen',
   );
 
-/** One screen fades into the next. Another week or year of the same screen only dims for a moment. */
+/** For browsers that cannot turn one screen into the next by themselves (`softRouter`): the new one fades in. */
 function useSoftChange(main: React.RefObject<HTMLElement | null>) {
   const screen = useMatches().at(-1)?.id;
   const { pathname } = useLocation();
@@ -121,7 +126,7 @@ function useSoftChange(main: React.RefObject<HTMLElement | null>) {
     const before = shown.current;
     if (before.pathname === pathname) return;
     shown.current = { screen, pathname };
-    fadeIn(main.current, before.screen === screen ? 0.6 : 0.15);
+    if (!('startViewTransition' in document)) fadeIn(main.current, before.screen === screen ? 0.6 : 0.15);
   }, [screen, pathname, main]);
 }
 

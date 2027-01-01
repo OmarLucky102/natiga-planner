@@ -29,7 +29,7 @@ export function CheckMark({ done, label, onPress }: CheckMarkProps) {
             pathLength={1}
             strokeDasharray="1 1"
             strokeLinecap="square"
-            className={clsx('transition-[stroke-dashoffset] duration-300 ease-out', done ? '[stroke-dashoffset:0]' : 'opacity-0 [stroke-dashoffset:1]')}
+            className={clsx('transition-[stroke-dashoffset] duration-400 ease-out', done ? '[stroke-dashoffset:0]' : 'opacity-0 [stroke-dashoffset:1]')}
           />
         </svg>
       </span>

@@ -16,18 +16,22 @@ import { PasswordForm } from './PasswordForm';
 export default function SettingsPage() {
   const { t } = useText('account');
   return (
-    <div className="mx-auto max-w-2xl">
+    <>
       <PageTitle title={t('settings.title')} />
-      <Sheet>
-        <SheetPart title={t('settings.you')}><DetailsForm /></SheetPart>
-        <SheetPart title={t('settings.look')}><Theme /><Sounds /></SheetPart>
-        <Notices />
-        <Areas />
-        <Labels />
-        <SheetPart title={t('settings.passwordTitle')}><PasswordForm /></SheetPart>
-        <SignOut />
-      </Sheet>
-    </div>
+      <div className="grid grid-cols-1 items-start gap-3 md:gap-4 lg:grid-cols-2">
+        <Sheet>
+          <SheetPart title={t('settings.you')}><DetailsForm /></SheetPart>
+          <SheetPart title={t('settings.look')}><Theme /><Sounds /></SheetPart>
+          <Notices />
+        </Sheet>
+        <Sheet>
+          <Areas />
+          <Labels />
+          <SheetPart title={t('settings.passwordTitle')}><PasswordForm /></SheetPart>
+          <SignOut />
+        </Sheet>
+      </div>
+    </>
   );
 }
 

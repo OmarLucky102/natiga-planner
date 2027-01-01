@@ -32,10 +32,10 @@ export default function SheetPage() {
   if (date !== undefined && !zLocalDate.safeParse(date).success) return <Navigate to="/week/sheet" replace />;
   const start = startOfWeek(date ?? today, weekStart);
   return (
-    <div className="xl:mx-[calc(50%-min(50vw,48rem)+2rem)]">
+    <>
       <WeekTitle start={start} view="sheet" />
       <Paper key={start} start={start} />
-    </div>
+    </>
   );
 }
 
@@ -107,7 +107,7 @@ function Result({ sheet, over }: { sheet: WeekSheet; over: boolean }) {
         {any ? (
           <div className="mt-2 flex items-center gap-3">
             <div aria-hidden className="h-2.5 flex-1 overflow-hidden rounded-full bg-sunk">
-              <div className="h-full rounded-full bg-green transition-[width] duration-400 ease-out" style={{ width: `${percent}%` }} />
+              <div className="h-full rounded-full bg-green transition-[width] duration-700 ease-out" style={{ width: `${percent}%` }} />
             </div>
             <bdi dir="ltr" className="text-lg font-bold">{percent}%</bdi>
           </div>
@@ -137,7 +137,7 @@ function SelfCare({ sheet, over }: { sheet: WeekSheet; over: boolean }) {
   const repeat = useAction('repeatWeekGoals', { onError: (failure) => toast({ text: errorText(failure) }) });
   return (
     <section aria-label={t('selfCare')} className="flex flex-col">
-      <div className="flex min-h-14 items-center border-b border-line bg-pen/12 px-3 sm:px-4"><h2 className="text-lg font-bold text-pen">{t('selfCare')}</h2></div>
+      <div className="flex min-h-14 items-center sm:min-h-20 border-b border-line bg-pen/12 px-3 sm:px-4"><h2 className="text-lg font-bold text-pen">{t('selfCare')}</h2></div>
       {goals.length === 0 && before.goals > 0 && (
         <div className="px-3 pt-3 sm:px-4">
           <Button size="sm" look="pen" icon={RotateCcw} busy={repeat.isPending} onClick={() => repeat.mutate({ params: { date: start } })}>{t('repeatGoals')}</Button>

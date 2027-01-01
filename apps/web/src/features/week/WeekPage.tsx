@@ -12,10 +12,9 @@ export default function WeekPage() {
   const start = startOfWeek(date ?? today, weekStart);
 
   return (
-    // Seven columns and a list beside them need more room than the other screens have.
-    <div className="xl:mx-[calc(50%-min(50vw,48rem)+2rem)]">
+    <>
       <WeekTitle start={start} view="board" />
       <WeekBoard start={start} />
-    </div>
+    </>
   );
 }

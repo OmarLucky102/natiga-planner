@@ -28,7 +28,7 @@ export function ScoreMark({ score, graded, big = false }: { score: DayScore; gra
             strokeWidth={2}
             strokeLinecap="round"
             vectorEffect="non-scaling-stroke"
-            className={clsx('transition-opacity duration-200', graded ? 'opacity-100' : 'opacity-35')}
+            className={clsx('transition-opacity duration-400', graded ? 'opacity-100' : 'opacity-35')}
           />
         </svg>
         {done}/{planned}{extra > 0 && <span className="text-[0.75em]">+{extra}</span>}
